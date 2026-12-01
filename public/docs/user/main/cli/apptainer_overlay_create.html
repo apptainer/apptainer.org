@@ -197,6 +197,7 @@
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sif_new.html">apptainer sif new</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sif_setprim.html">apptainer sif setprim</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sign.html">apptainer sign</a></li>
+<li class="toctree-l2"><a class="reference internal" href="apptainer_tag.html">apptainer tag</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_test.html">apptainer test</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_verify.html">apptainer verify</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_version.html">apptainer version</a></li>
@@ -261,11 +262,11 @@ $ apptainer overlay create --fakeroot --size 1024 /tmp/my_overlay.img
 </section>
 <section id="options">
 <h2>Options<a class="headerlink" href="#options" title="Link to this heading"></a></h2>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="o">--</span><span class="n">create</span><span class="o">-</span><span class="nb">dir</span> <span class="n">strings</span>   <span class="n">directory</span> <span class="n">to</span> <span class="n">create</span> <span class="k">as</span> <span class="n">part</span> <span class="n">of</span> <span class="n">the</span> <span class="n">overlay</span> <span class="n">layout</span>
-<span class="o">-</span><span class="n">f</span><span class="p">,</span> <span class="o">--</span><span class="n">fakeroot</span>             <span class="n">make</span> <span class="n">overlay</span> <span class="n">layout</span> <span class="n">usable</span> <span class="n">by</span> <span class="n">actions</span> <span class="n">run</span> <span class="k">with</span> <span class="o">--</span><span class="n">fakeroot</span>
-<span class="o">-</span><span class="n">h</span><span class="p">,</span> <span class="o">--</span><span class="n">help</span>                 <span class="n">help</span> <span class="k">for</span> <span class="n">create</span>
-<span class="o">-</span><span class="n">s</span><span class="p">,</span> <span class="o">--</span><span class="n">size</span> <span class="nb">int</span>             <span class="n">size</span> <span class="n">of</span> <span class="n">the</span> <span class="n">EXT3</span> <span class="n">writable</span> <span class="n">overlay</span> <span class="ow">in</span> <span class="n">MiB</span> <span class="p">(</span><span class="n">default</span> <span class="mi">64</span><span class="p">)</span>
-<span class="o">-</span><span class="n">S</span><span class="p">,</span> <span class="o">--</span><span class="n">sparse</span>               <span class="n">create</span> <span class="n">a</span> <span class="n">sparse</span> <span class="n">overlay</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="o">--</span><span class="n">create</span><span class="o">-</span><span class="nb">dir</span> <span class="n">strings</span>      <span class="n">directory</span> <span class="n">to</span> <span class="n">create</span> <span class="k">as</span> <span class="n">part</span> <span class="n">of</span> <span class="n">the</span> <span class="n">overlay</span> <span class="n">layout</span>
+<span class="o">-</span><span class="n">f</span><span class="p">,</span> <span class="o">--</span><span class="n">fakeroot</span><span class="p">[</span><span class="o">=</span><span class="n">true</span><span class="o">|</span><span class="n">false</span><span class="p">]</span>   <span class="n">make</span> <span class="n">overlay</span> <span class="n">layout</span> <span class="n">usable</span> <span class="n">by</span> <span class="n">actions</span> <span class="n">run</span> <span class="k">with</span> <span class="o">--</span><span class="n">fakeroot</span>
+<span class="o">-</span><span class="n">h</span><span class="p">,</span> <span class="o">--</span><span class="n">help</span><span class="p">[</span><span class="o">=</span><span class="n">true</span><span class="o">|</span><span class="n">false</span><span class="p">]</span>       <span class="n">help</span> <span class="k">for</span> <span class="n">create</span>
+<span class="o">-</span><span class="n">s</span><span class="p">,</span> <span class="o">--</span><span class="n">size</span> <span class="nb">int</span>                <span class="n">size</span> <span class="n">of</span> <span class="n">the</span> <span class="n">EXT3</span> <span class="n">writable</span> <span class="n">overlay</span> <span class="ow">in</span> <span class="n">MiB</span> <span class="p">(</span><span class="n">default</span> <span class="mi">64</span><span class="p">)</span>
+<span class="o">-</span><span class="n">S</span><span class="p">,</span> <span class="o">--</span><span class="n">sparse</span><span class="p">[</span><span class="o">=</span><span class="n">true</span><span class="o">|</span><span class="n">false</span><span class="p">]</span>     <span class="n">create</span> <span class="n">a</span> <span class="n">sparse</span> <span class="n">overlay</span>
 </pre></div>
 </div>
 </section>
@@ -274,7 +275,7 @@ $ apptainer overlay create --fakeroot --size 1024 /tmp/my_overlay.img
 <ul class="simple">
 <li><p><a class="reference internal" href="apptainer_overlay.html#apptainer-overlay"><span class="std std-ref">apptainer overlay</span></a>   - Manage an EXT3 writable overlay image</p></li>
 </ul>
-<p><em>Auto generated by spf13/cobra on 18-Nov-2026</em></p>
+<p><em>Auto generated by spf13/cobra on 1-Dec-2026</em></p>
 </section>
 </section>
 

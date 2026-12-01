@@ -21,7 +21,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="apptainer test" href="apptainer_test.html" />
+    <link rel="next" title="apptainer tag" href="apptainer_tag.html" />
     <link rel="prev" title="apptainer sif setprim" href="apptainer_sif_setprim.html" /> 
 </head>
 
@@ -197,6 +197,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#see-also">SEE ALSO</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="apptainer_tag.html">apptainer tag</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_test.html">apptainer test</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_verify.html">apptainer verify</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_version.html">apptainer version</a></li>
@@ -258,22 +259,22 @@ $ apptainer sign container.sif
 </section>
 <section id="options">
 <h2>Options<a class="headerlink" href="#options" title="Link to this heading"></a></h2>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">g</span><span class="p">,</span> <span class="o">--</span><span class="n">group</span><span class="o">-</span><span class="nb">id</span> <span class="n">uint32</span>   <span class="n">sign</span> <span class="n">objects</span> <span class="k">with</span> <span class="n">the</span> <span class="n">specified</span> <span class="n">group</span> <span class="n">ID</span>
-<span class="o">-</span><span class="n">h</span><span class="p">,</span> <span class="o">--</span><span class="n">help</span>              <span class="n">help</span> <span class="k">for</span> <span class="n">sign</span>
-    <span class="o">--</span><span class="n">key</span> <span class="n">string</span>        <span class="n">path</span> <span class="n">to</span> <span class="n">the</span> <span class="n">private</span> <span class="n">key</span> <span class="n">file</span>
-<span class="o">-</span><span class="n">k</span><span class="p">,</span> <span class="o">--</span><span class="n">keyidx</span> <span class="nb">int</span>        <span class="n">PGP</span> <span class="n">private</span> <span class="n">key</span> <span class="n">to</span> <span class="n">use</span> <span class="p">(</span><span class="n">index</span> <span class="kn">from</span><span class="w"> </span><span class="s1">'key list --secret'</span><span class="p">)</span>
-<span class="o">-</span><span class="n">i</span><span class="p">,</span> <span class="o">--</span><span class="n">sif</span><span class="o">-</span><span class="nb">id</span> <span class="n">uint32</span>     <span class="n">sign</span> <span class="nb">object</span> <span class="k">with</span> <span class="n">the</span> <span class="n">specified</span> <span class="n">ID</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">g</span><span class="p">,</span> <span class="o">--</span><span class="n">group</span><span class="o">-</span><span class="nb">id</span> <span class="n">uint32</span>     <span class="n">sign</span> <span class="n">objects</span> <span class="k">with</span> <span class="n">the</span> <span class="n">specified</span> <span class="n">group</span> <span class="n">ID</span>
+<span class="o">-</span><span class="n">h</span><span class="p">,</span> <span class="o">--</span><span class="n">help</span><span class="p">[</span><span class="o">=</span><span class="n">true</span><span class="o">|</span><span class="n">false</span><span class="p">]</span>   <span class="n">help</span> <span class="k">for</span> <span class="n">sign</span>
+    <span class="o">--</span><span class="n">key</span> <span class="n">string</span>          <span class="n">path</span> <span class="n">to</span> <span class="n">the</span> <span class="n">private</span> <span class="n">key</span> <span class="n">file</span>
+<span class="o">-</span><span class="n">k</span><span class="p">,</span> <span class="o">--</span><span class="n">keyidx</span> <span class="nb">int</span>          <span class="n">PGP</span> <span class="n">private</span> <span class="n">key</span> <span class="n">to</span> <span class="n">use</span> <span class="p">(</span><span class="n">index</span> <span class="kn">from</span><span class="w"> </span><span class="s1">'key list --secret'</span><span class="p">)</span>
+<span class="o">-</span><span class="n">i</span><span class="p">,</span> <span class="o">--</span><span class="n">sif</span><span class="o">-</span><span class="nb">id</span> <span class="n">uint32</span>       <span class="n">sign</span> <span class="nb">object</span> <span class="k">with</span> <span class="n">the</span> <span class="n">specified</span> <span class="n">ID</span>
 </pre></div>
 </div>
 </section>
 <section id="see-also">
 <h2>SEE ALSO<a class="headerlink" href="#see-also" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="apptainer.html#apptainer"><span class="std std-ref">apptainer</span></a>   -</p></li>
+<li><p><a class="reference internal" href="apptainer.html#apptainer"><span class="std std-ref">apptainer</span></a>   -
+Linux container platform optimized for High Performance Computing (HPC) and
+Enterprise Performance Computing (EPC)</p></li>
 </ul>
-<p>Linux container platform optimized for High Performance Computing (HPC) and
-Enterprise Performance Computing (EPC)</p>
-<p><em>Auto generated by spf13/cobra on 18-Nov-2026</em></p>
+<p><em>Auto generated by spf13/cobra on 1-Dec-2026</em></p>
 </section>
 </section>
 
@@ -282,7 +283,7 @@ Enterprise Performance Computing (EPC)</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="apptainer_sif_setprim.html" class="btn btn-neutral float-left" title="apptainer sif setprim" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="apptainer_test.html" class="btn btn-neutral float-right" title="apptainer test" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="apptainer_tag.html" class="btn btn-neutral float-right" title="apptainer tag" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

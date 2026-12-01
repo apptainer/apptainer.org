@@ -16,6 +16,7 @@ Synopsis
   When Apptainer builds the container, output can be one of a few formats:
 
       default:    The compressed Apptainer read only image format (default)
+
       sandbox:    This is a read-write container within a directory structure
 
   note: It is a common workflow to use the "sandbox" mode for development of the
@@ -28,18 +29,28 @@ Synopsis
   be used to create an Apptainer container. Several different local target
   formats exist:
 
-      def file  : This is a recipe for building a container (examples below)
-      buildkit:   A build context directory, containing a Dockerfile to build
-      directory:  A directory structure containing a (ch)root file system
-      image:      A local image on your machine (will convert to sif if
-                  it is legacy format)
+      def file:       This is a recipe for building a container (examples below)
+
+      docker-daemon:  A container image name, to pull from the Docker daemon host
+
+      oci-archive:    A container image archive, containing a Docker image to load
+
+      buildkit:       A build context directory, containing a Dockerfile to build
+
+      directory:      A directory structure containing a (ch)root file system
+
+      image:          A local image on your machine (will convert to sif format)
 
   Targets can also be remote and defined by a URI of the following formats:
 
       library://  an image library (no default)
+
       docker://   a Docker/OCI registry (default Docker Hub)
+
       shub://     an Apptainer registry (default Singularity Hub)
+
       oras://     an OCI registry that holds SIF files using ORAS
+
       ipfs://     an IPFS cluster, using a HTTP gateway
 
   Temporary files:
@@ -173,47 +184,49 @@ Options
 
 ::
 
-      --arch string              architecture to build for (default "amd64")
-      --arch-variant string      architecture variant to build for
-      --authfile string          Docker-style authentication file to use for writing/reading OCI registry credentials
-  -B, --bind stringArray         a user-bind path specification. spec has the format src[:dest[:opts]],where src and dest are outside and inside paths. If dest is not given,it is set equal to src. Mount options ('opts') may be specified as 'ro'(read-only) or 'rw' (read/write, which is the default).Multiple bind paths can be given by a comma separated list.
-      --build-arg strings        defines variable=value to replace {{ variable }} entries in build definition file
-      --build-arg-file string    specifies a file containing variable=value lines to replace '{{ variable }}' with value in build definition files
-      --buildkit-host string     specify a custom BuildKit daemon host
-      --data                     build image with data partition instead of system partition
-      --disable-cache            do not use cache or create cache
-      --docker-host string       specify a custom Docker daemon host
-      --docker-login             login to a Docker Repository interactively
-  -e, --encrypt                  build an image with an encrypted file system
-  -f, --fakeroot                 build with the appearance of running as root (default when building from a definition file unprivileged)
-      --fix-perms                ensure owner has rwX permissions on all container content for oci/docker sources
-  -F, --force                    overwrite an image file if it exists
-  -h, --help                     help for build
-      --json                     interpret build definition as JSON
-      --library string           container Library URL
-      --mksquashfs-args string   extra arguments to pass to mksquashfs when creating SIF files
-      --mount stringArray        a mount specification e.g. 'type=bind,src=/opt,dst=/hostopt'.
-      --no-cleanup               do NOT clean up bundle after failed build, can be helpful for debugging
-      --no-https                 use http instead of https for docker:// oras:// and library://<hostname>/... URIs
-  -T, --notest                   build without running tests in %test section
-      --nv                       inject host Nvidia libraries during build for post and test sections
-      --nvccli                   use nvidia-container-cli for GPU setup (experimental)
-      --passphrase               prompt for an encryption passphrase
-      --pem-path string          enter an path to a PEM formatted RSA key for an encrypted container
-      --reproducible             creates a reproducible build by using the creation date of the source image
-      --rocm                     inject host Rocm libraries during build for post and test sections
-  -s, --sandbox                  build image as sandbox format (chroot directory structure)
-      --section strings          only run specific section(s) of deffile (setup, post, files, environment, test, labels, none) (default [all])
-  -u, --update                   run definition over existing container (skips header)
-      --userns                   build without using setuid even if available
-      --warn-unused-build-args   shows warning instead of fatal message when build args are not exact matched
-      --writable-tmpfs           during the %test section, makes the file system accessible as read-write with non persistent data (with overlay support only)
+      --arch string                           architecture to build for (default "amd64")
+      --arch-variant string                   architecture variant to build for
+      --authfile string                       Docker-style authentication file to use for writing/reading OCI registry credentials
+  -B, --bind stringArray                      a user-bind path specification. spec has the format src[:dest[:opts]],where src and dest are outside and inside paths. If dest is not given,it is set equal to src. Mount options ('opts') may be specified as 'ro'(read-only) or 'rw' (read/write, which is the default).Multiple bind paths can be given by a comma separated list.
+      --build-arg strings                     defines variable=value to replace {{ variable }} entries in build definition file
+      --build-arg-file string                 specifies a file containing variable=value lines to replace '{{ variable }}' with value in build definition files
+      --buildkit-host string                  specify a custom BuildKit daemon host
+      --compat32[=true|false]                 additionally inject the host 32-bit GPU libraries during build for post and test sections (requires --nv or --rocm)
+      --data[=true|false]                     build image with data partition from a .squashfs, .ext3, or .tar file (use '-' for uncompressed stdin)
+      --disable-cache[=true|false]            do not use cache or create cache
+      --docker-host string                    specify a custom Docker daemon host
+      --docker-login[=true|false]             login to a Docker Repository interactively
+  -e, --encrypt[=true|false]                  build an image with an encrypted file system
+  -f, --fakeroot[=true|false]                 build with the appearance of running as root (default when building from a definition file unprivileged)
+      --fix-perms[=true|false]                ensure owner has rwX permissions on all container content for oci/docker sources
+  -F, --force[=true|false]                    overwrite an image file if it exists
+  -h, --help[=true|false]                     help for build
+      --json[=true|false]                     interpret build definition as JSON
+      --library string                        container Library URL
+      --mksquashfs-args string                extra arguments to pass to mksquashfs when creating SIF files
+      --mount stringArray                     a mount specification e.g. 'type=bind,src=/opt,dst=/hostopt'.
+      --no-cleanup[=true|false]               do NOT clean up bundle after failed build, can be helpful for debugging
+      --no-https[=true|false]                 use http instead of https for docker:// oras:// and library://<hostname>/... URIs
+  -T, --notest[=true|false]                   build without running tests in %test section
+      --nv[=true|false]                       inject host Nvidia libraries during build for post and test sections
+      --nvccli[=true|false]                   use nvidia-container-cli for GPU setup (experimental)
+      --overlay[=true|false]                  build an overlay-only image, containing only the files added or changed compared to the base
+      --passphrase[=true|false]               prompt for an encryption passphrase
+      --pem-path string                       enter an path to a PEM formatted RSA key for an encrypted container
+      --reproducible[=true|false]             creates a reproducible build by using the creation date of the source image
+      --rocm[=true|false]                     inject host Rocm libraries during build for post and test sections
+  -s, --sandbox[=true|false]                  build image as sandbox format (chroot directory structure)
+      --section strings                       only run specific section(s) of deffile (setup, post, files, environment, test, labels, none) (default [all])
+  -u, --update[=true|false]                   run definition over existing container (skips header)
+      --userns[=true|false]                   build without using setuid even if available
+      --warn-unused-build-args[=true|false]   shows warning instead of fatal message when build args are not exact matched
+      --writable-tmpfs[=true|false]           during the %test section, makes the file system accessible as read-write with non persistent data (with overlay support only)
 
 SEE ALSO
 ~~~~~~~~
 
 * :ref:`apptainer <apptainer>` 	 - 
-Linux container platform optimized for High Performance Computing (HPC) and
-Enterprise Performance Computing (EPC)
+  Linux container platform optimized for High Performance Computing (HPC) and
+  Enterprise Performance Computing (EPC)
 
-*Auto generated by spf13/cobra on 18-Nov-2026*
+*Auto generated by spf13/cobra on 1-Dec-2026*
