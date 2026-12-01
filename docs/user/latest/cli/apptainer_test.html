@@ -6,16 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>apptainer test &mdash; Apptainer User Guide 1.5 documentation</title>
+  <title>apptainer test &mdash; Apptainer User Guide main documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css" />
 
   
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=aaadad1f"></script>
+      <script src="../_static/documentation_options.js?v=a8da1a53"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/js/ga.js"></script>
@@ -23,7 +22,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="apptainer verify" href="apptainer_verify.html" />
-    <link rel="prev" title="apptainer sign" href="apptainer_sign.html" /> 
+    <link rel="prev" title="apptainer tag" href="apptainer_tag.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -71,6 +70,7 @@
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../bind_paths_and_mounts.html">Bind Paths and Mounts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overlay_containers.html">Overlay Containers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../persistent_overlays.html">Persistent Overlays</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../running_services.html">Instances - Running Services</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../environment_and_metadata.html">Environment and Metadata</a></li>
@@ -191,6 +191,7 @@
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sif_new.html">apptainer sif new</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sif_setprim.html">apptainer sif setprim</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sign.html">apptainer sign</a></li>
+<li class="toctree-l2"><a class="reference internal" href="apptainer_tag.html">apptainer tag</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">apptainer test</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#synopsis">Synopsis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#examples">Examples</a></li>
@@ -269,86 +270,88 @@ found at:
 </section>
 <section id="options">
 <h2>Options<a class="headerlink" href="#options" title="Link to this heading"></a></h2>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    --add-caps string               a comma separated capability list to add
-    --allow-setuid                  allow setuid binaries in container (root only)
-    --app string                    set an application to run inside a container
-    --apply-cgroups string          apply cgroups from file for container processes (root only)
-    --authfile string               Docker-style authentication file to use for writing/reading OCI registry credentials
--B, --bind stringArray              a user-bind path specification.  spec has the format src[:dest[:opts]], where src and dest are outside and inside paths.  If dest is not given, it is set equal to src.  Mount options ('opts') may be specified as 'ro' (read-only) or 'rw' (read/write, which is the default). Multiple bind paths can be given by a comma separated list.
-    --blkio-weight int              Block IO relative weight in range 10-1000, 0 to disable
-    --blkio-weight-device strings   Device specific block IO relative weight
-    --cdi-dirs strings              comma-separated list of directories in which CDI should look for device definition JSON files. If omitted and not set in apptainer.conf, default will be: /etc/cdi,/var/run/cdi. Not allowed in suid mode by non-root users.
--e, --cleanenv                      clean environment before running container
-    --compat                        apply settings for increased OCI/Docker compatibility. Infers --containall, --no-init, --no-umask, --no-eval, --writable-tmpfs.
--c, --contain                       use minimal /dev and empty other directories (e.g. /tmp and $HOME) instead of sharing filesystems from your host
--C, --containall                    contain not only file systems, but also PID, IPC, and environment
-    --cpu-shares int                CPU shares for container (default -1)
-    --cpus string                   Number of CPUs available to container
-    --cpuset-cpus string            List of host CPUs available to container
-    --cpuset-mems string            List of host memory nodes available to container
-    --cwd string                    initial working directory for payload process inside the container (synonym for --pwd)
-    --device strings                fully-qualified CDI device name(s). A fully-qualified CDI device name consists of a VENDOR, CLASS, and NAME, which are combined as follows: &lt;VENDOR&gt;/&lt;CLASS&gt;=&lt;NAME&gt; (e.g. vendor.com/device=mydevice). Multiple fully-qualified CDI device names can be given as a comma separated list.
-    --disable-cache                 do not use or create cache
-    --dns string                    list of DNS server separated by commas to add in resolv.conf
-    --docker-host string            specify a custom Docker daemon host
-    --docker-login                  login to a Docker Repository interactively
-    --drop-caps string              a comma separated capability list to drop
-    --env stringToString            pass environment variable to contained process (default [])
-    --env-file strings              pass environment variables from file to contained process
--f, --fakeroot                      run container with the appearance of running as root
-    --fusemount strings             A FUSE filesystem mount specification of the form '&lt;type&gt;:&lt;fuse command&gt; &lt;mountpoint&gt;' - where &lt;type&gt; is 'container' or 'host', specifying where the mount will be performed ('container-daemon' or 'host-daemon' will run the FUSE process detached). &lt;fuse command&gt; is the path to the FUSE executable, plus options for the mount. &lt;mountpoint&gt; is the location in the container to which the FUSE mount will be attached. E.g. 'container:sshfs 10.0.0.1:/ /sshfs'. Implies --pid.
--h, --help                          help for test
--H, --home string                   a home directory specification.  spec can either be a src path or src:dest pair.  src is the source path of the home directory outside the container and dest overrides the home directory within the container. (default "/home/runner")
-    --hostname string               set container hostname
-    --intel-hpu                     enable Intel(R) Gaudi accelerator support while using a minimal /dev
--i, --ipc                           run container in a new IPC namespace
-    --keep-privs                    let root user keep privileges in container (root only)
-    --memory string                 Memory limit in bytes
-    --memory-reservation string     Memory soft limit in bytes
-    --memory-swap string            Swap limit, use -1 for unlimited swap
-    --mount stringArray             a mount specification e.g. 'type=bind,src=/opt,dst=/hostopt'.
--n, --net                           run container in a new network namespace (sets up a bridge network interface by default)
-    --netns-path string             join the network namespace at the specified path (as root, or if permitted in apptainer.conf)
-    --network string                specify desired network type separated by commas, each network will bring up a dedicated interface inside container
-    --network-args strings          specify network arguments to pass to CNI plugins
-    --no-env strings                list of environment variables to block from import into container from host environment
-    --no-eval                       do not shell evaluate env vars or OCI container CMD/ENTRYPOINT/ARGS
-    --no-home                       do NOT mount users home directory if /home is not the current working directory
-    --no-https                      use http instead of https for docker:// oras:// and library://&lt;hostname&gt;/... URIs
-    --no-init                       do NOT start shim process with --pid
-    --no-mount strings              disable one or more 'mount xxx' options set in apptainer.conf and/or specify absolute destination path to disable a bind path entry, or 'bind-paths' to disable all bind path entries.
-    --no-pid                        do not run container in a new PID namespace
-    --no-privs                      drop all privileges from root user in container
-    --no-umask                      do not propagate umask to the container, set default 0022 umask
-    --nv                            enable Nvidia support
-    --nvccli                        use nvidia-container-cli for GPU setup (experimental)
-    --oom-kill-disable              Disable OOM killer
--o, --overlay strings               use an overlayFS image for persistent data storage or as read-only layer of container
-    --passphrase                    prompt for an encryption passphrase
-    --pem-path string               enter an path to a PEM formatted RSA key for an encrypted container
--p, --pid                           run container in a new PID namespace
-    --pids-limit int                Limit number of container PIDs, use -1 for unlimited
-    --rocm                          enable experimental Rocm support
--S, --scratch strings               include a scratch directory within the container that is linked to a temporary dir (use -W to force location)
-    --security strings              enable security features (SELinux, Apparmor, Seccomp)
-    --sharens                       share the namespace and image with other containers launched from the same parent process
-    --unsquash                      Convert SIF file to temporary sandbox before running
--u, --userns                        run container in a new user namespace
-    --uts                           run container in a new UTS namespace
--W, --workdir string                working directory to be used for /tmp, /var/tmp and $HOME (if -c/--contain was also used)
--w, --writable                      by default all Apptainer containers are available as read only. This option makes the file system accessible as read/write.
-    --writable-tmpfs                makes the file system accessible as read-write with non persistent data (with overlay support only)
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    --add-caps string                 a comma separated capability list to add
+    --allow-setuid[=true|false]       allow setuid binaries in container (root only)
+    --app string                      set an application to run inside a container
+    --apply-cgroups string            apply cgroups from file for container processes (root only)
+    --authfile string                 Docker-style authentication file to use for writing/reading OCI registry credentials
+    --basepath string                 comma-separated paths to search for the base image of an overlay-only image (built with 'apptainer build --overlay'); the last path may be an oras:// or docker:// image reference matching original transport
+-B, --bind stringArray                a user-bind path specification.  spec has the format src[:dest[:opts]], where src and dest are outside and inside paths.  If dest is not given, it is set equal to src.  Mount options ('opts') may be specified as 'ro' (read-only) or 'rw' (read/write, which is the default). Multiple bind paths can be given by a comma separated list.
+    --blkio-weight int                Block IO relative weight in range 10-1000, 0 to disable
+    --blkio-weight-device strings     Device specific block IO relative weight
+    --cdi-dirs strings                comma-separated list of directories in which CDI should look for device definition JSON files. If omitted and not set in apptainer.conf, default will be: /etc/cdi,/var/run/cdi. Not allowed in suid mode by non-root users.
+-e, --cleanenv[=true|false]           clean environment before running container
+    --compat[=true|false]             apply settings for increased OCI/Docker compatibility. Infers --containall, --no-init, --no-umask, --no-eval, --writable-tmpfs.
+    --compat32[=true|false]           additionally bind the 32-bit GPU libraries into /.singularity.d/libs32, for 32-bit programs in the container (requires --nv or --rocm)
+-c, --contain[=true|false]            use minimal /dev and empty other directories (e.g. /tmp and $HOME) instead of sharing filesystems from your host
+-C, --containall[=true|false]         contain not only file systems, but also PID, IPC, and environment
+    --cpu-shares int                  CPU shares for container (default -1)
+    --cpus string                     Number of CPUs available to container
+    --cpuset-cpus string              List of host CPUs available to container
+    --cpuset-mems string              List of host memory nodes available to container
+    --cwd string                      initial working directory for payload process inside the container (synonym for --pwd)
+    --device strings                  fully-qualified CDI device name(s). A fully-qualified CDI device name consists of a VENDOR, CLASS, and NAME, which are combined as follows: &lt;VENDOR&gt;/&lt;CLASS&gt;=&lt;NAME&gt; (e.g. vendor.com/device=mydevice). Multiple fully-qualified CDI device names can be given as a comma separated list.
+    --disable-cache[=true|false]      do not use or create cache
+    --dns string                      list of DNS server separated by commas to add in resolv.conf
+    --docker-host string              specify a custom Docker daemon host
+    --docker-login[=true|false]       login to a Docker Repository interactively
+    --drop-caps string                a comma separated capability list to drop
+    --env stringToString              pass environment variable to contained process (default [])
+    --env-file strings                pass environment variables from file to contained process
+-f, --fakeroot[=true|false]           run container with the appearance of running as root
+    --fusemount strings               A FUSE filesystem mount specification of the form '&lt;type&gt;:&lt;fuse command&gt; &lt;mountpoint&gt;' - where &lt;type&gt; is 'container' or 'host', specifying where the mount will be performed ('container-daemon' or 'host-daemon' will run the FUSE process detached). &lt;fuse command&gt; is the path to the FUSE executable, plus options for the mount. &lt;mountpoint&gt; is the location in the container to which the FUSE mount will be attached. E.g. 'container:sshfs 10.0.0.1:/ /sshfs'. Implies --pid.
+-h, --help[=true|false]               help for test
+-H, --home string                     a home directory specification.  spec can either be a src path or src:dest pair.  src is the source path of the home directory outside the container and dest overrides the home directory within the container. (default "/home/runner")
+    --hostname string                 set container hostname
+    --intel-hpu[=true|false]          enable Intel(R) Gaudi accelerator support while using a minimal /dev
+-i, --ipc[=true|false]                run container in a new IPC namespace
+    --keep-privs[=true|false]         let root user keep privileges in container (root only)
+    --memory string                   Memory limit in bytes
+    --memory-reservation string       Memory soft limit in bytes
+    --memory-swap string              Swap limit, use -1 for unlimited swap
+    --mount stringArray               a mount specification e.g. 'type=bind,src=/opt,dst=/hostopt'.
+-n, --net[=true|false]                run container in a new network namespace (sets up a bridge network interface by default)
+    --netns-path string               join the network namespace at the specified path (as root, or if permitted in apptainer.conf)
+    --network string                  specify desired network type separated by commas, each network will bring up a dedicated interface inside container
+    --network-args strings            specify network arguments to pass to CNI plugins
+    --no-env strings                  list of environment variables to block from import into container from host environment
+    --no-eval[=true|false]            do not shell evaluate env vars or OCI container CMD/ENTRYPOINT/ARGS
+    --no-home[=true|false]            do NOT mount users home directory if /home is not the current working directory
+    --no-https[=true|false]           use http instead of https for docker:// oras:// and library://&lt;hostname&gt;/... URIs
+    --no-init[=true|false]            do NOT start shim process with --pid
+    --no-mount strings                disable one or more 'mount xxx' options set in apptainer.conf and/or specify absolute destination path to disable a bind path entry, or 'bind-paths' to disable all bind path entries.
+    --no-pid[=true|false]             do not run container in a new PID namespace
+    --no-privs[=true|false]           drop all privileges from root user in container
+    --no-umask[=true|false]           do not propagate umask to the container, set default 0022 umask
+    --nv[=true|false]                 enable Nvidia support
+    --nvccli[=true|false]             use nvidia-container-cli for GPU setup (experimental)
+    --oom-kill-disable[=true|false]   Disable OOM killer
+-o, --overlay strings                 use an overlayFS image for persistent data storage or as read-only layer of container
+    --passphrase[=true|false]         prompt for an encryption passphrase
+    --pem-path string                 enter an path to a PEM formatted RSA key for an encrypted container
+-p, --pid[=true|false]                run container in a new PID namespace
+    --pids-limit int                  Limit number of container PIDs, use -1 for unlimited
+    --rocm[=true|false]               enable experimental Rocm support
+-S, --scratch strings                 include a scratch directory within the container that is linked to a temporary dir (use -W to force location)
+    --security strings                enable security features (SELinux, Apparmor, Seccomp)
+    --sharens[=true|false]            share the namespace and image with other containers launched from the same parent process
+    --unsquash[=true|false]           Convert SIF file to temporary sandbox before running
+-u, --userns[=true|false]             run container in a new user namespace
+    --uts[=true|false]                run container in a new UTS namespace
+-W, --workdir string                  working directory to be used for /tmp, /var/tmp and $HOME (if -c/--contain was also used)
+-w, --writable[=true|false]           by default all Apptainer containers are available as read only. This option makes the file system accessible as read/write.
+    --writable-tmpfs[=true|false]     makes the file system accessible as read-write with non persistent data (with overlay support only)
 </pre></div>
 </div>
 </section>
 <section id="see-also">
 <h2>SEE ALSO<a class="headerlink" href="#see-also" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="apptainer.html#apptainer"><span class="std std-ref">apptainer</span></a>   -</p></li>
+<li><p><a class="reference internal" href="apptainer.html#apptainer"><span class="std std-ref">apptainer</span></a>   -
+Linux container platform optimized for High Performance Computing (HPC) and
+Enterprise Performance Computing (EPC)</p></li>
 </ul>
-<p>Linux container platform optimized for High Performance Computing (HPC) and
-Enterprise Performance Computing (EPC)</p>
-<p><em>Auto generated by spf13/cobra on 23-Oct-2026</em></p>
+<p><em>Auto generated by spf13/cobra on 1-Dec-2026</em></p>
 </section>
 </section>
 
@@ -356,7 +359,7 @@ Enterprise Performance Computing (EPC)</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="apptainer_sign.html" class="btn btn-neutral float-left" title="apptainer sign" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="apptainer_tag.html" class="btn btn-neutral float-left" title="apptainer tag" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="apptainer_verify.html" class="btn btn-neutral float-right" title="apptainer verify" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

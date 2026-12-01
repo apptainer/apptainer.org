@@ -6,16 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Appendix &mdash; Apptainer User Guide 1.5 documentation</title>
+  <title>Appendix &mdash; Apptainer User Guide main documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/css/custom.css" />
 
   
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=aaadad1f"></script>
+      <script src="_static/documentation_options.js?v=a8da1a53"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/js/ga.js"></script>
@@ -71,6 +70,7 @@
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="bind_paths_and_mounts.html">Bind Paths and Mounts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overlay_containers.html">Overlay Containers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="persistent_overlays.html">Persistent Overlays</a></li>
 <li class="toctree-l1"><a class="reference internal" href="running_services.html">Instances - Running Services</a></li>
 <li class="toctree-l1"><a class="reference internal" href="environment_and_metadata.html">Environment and Metadata</a></li>
@@ -264,12 +264,19 @@ reading login credentials for OCI/Docker registries. See the
 <section id="b">
 <h3><code class="docutils literal notranslate"><span class="pre">B</span></code><a class="headerlink" href="#b" title="Link to this heading"></a></h3>
 <ol class="arabic simple">
+<li><p><strong>APPTAINER_BASEPATH</strong>: Comma-separated list of paths to search for
+the base image of an overlay-only image built with
+<code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">build</span> <span class="pre">--overlay</span></code>, so it can be combined with the overlay
+automatically at run time. Equivalent to the <code class="docutils literal notranslate"><span class="pre">--basepath</span></code> action
+option; see <a class="reference internal" href="overlay_containers.html#sec-basepath"><span class="std std-ref">–basepath</span></a>.</p></li>
 <li><p><strong>APPTAINER_BIND</strong> and <strong>APPTAINER_BINDPATH</strong>: Comma separated
 string <code class="docutils literal notranslate"><span class="pre">source:&lt;dest&gt;</span></code> list of paths to bind between the host and
-the container, applied in that order.
-Note that <code class="docutils literal notranslate"><span class="pre">APPTAINER_BIND</span></code> is also automatically set inside a
-container to list all the paths bound to it, so that by default all
-the same binds will be applied to nested apptainer commands.</p></li>
+the container.  Both are read and the paths from them are combined,
+in that order.
+Note that only <code class="docutils literal notranslate"><span class="pre">APPTAINER_BIND</span></code> is automatically set inside a
+container, listing all the paths bound to it (from both variables,
+<code class="docutils literal notranslate"><span class="pre">--bind</span></code>, and <code class="docutils literal notranslate"><span class="pre">--mount</span></code>), so that by default all the same binds
+will be applied to nested apptainer commands.</p></li>
 <li><p><strong>APPTAINER_BLKIO_WEIGHT</strong>: Specify a relative weight for block
 device access during contention. Range 10-1000. Default is 0 (disabled).</p></li>
 <li><p><strong>APPTAINER_BLKIO_WEIGHT_DEVICE</strong>: Specify a relative weight for
@@ -500,7 +507,7 @@ where each network will bring up a dedicated interface inside the
 container.</p></li>
 <li><p><strong>APPTAINER_NETWORK_ARGS</strong>: To specify the network arguments to
 pass to CNI plugins.</p></li>
-<li><p><strong>APPTAINER_NOCOLOR</strong>: Print mesages without color output.
+<li><p><strong>APPTAINER_NOCOLOR</strong>: Print messages without color output.
 Default is set to false unless stderr is not a terminal.</p></li>
 <li><p><strong>APPTAINER_NOENV</strong>: List of environment variables to block from
 import into a container from the host environment.</p></li>
@@ -951,6 +958,14 @@ variable in the <code class="docutils literal notranslate"><span class="pre">Mir
 <p>The MirrorURL keyword is mandatory. It specifies the URI to use as a
 mirror to download the OS. If you define the <code class="docutils literal notranslate"><span class="pre">OSVersion</span></code> keyword, then
 you can use it in the URI as in the example above.</p>
+<p>In addition to <code class="docutils literal notranslate"><span class="pre">%{OSVERSION}</span></code>, the <code class="docutils literal notranslate"><span class="pre">%{BUILDARCH}</span></code> macro resolves to the
+architecture of the image currently being built. This is useful when the
+mirror’s layout is organized by architecture, so the same definition file
+can be used to build for different architectures (for example when using
+<code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">build</span> <span class="pre">--arch</span></code>), without hard-coding the architecture path:</p>
+<div class="highlight-apptainer notranslate"><div class="highlight"><pre><span></span><span class="k">MirrorURL</span>: http://repo.almalinux.org/almalinux/%{OSVERSION}/BaseOS/%{BUILDARCH}/
+</pre></div>
+</div>
 <div class="highlight-apptainer notranslate"><div class="highlight"><pre><span></span><span class="k">Include</span>: dnf
 </pre></div>
 </div>
@@ -1064,8 +1079,8 @@ build a core operating system.</p>
 <h4>Notes<a class="headerlink" href="#id21" title="Link to this heading"></a></h4>
 <p>Arch Linux is, by design, a very stripped down, light-weight OS. You may
 need to perform a significant amount of configuration to get a usable
-OS. Please refer to this <a class="reference external" href="https://github.com/apptainer/apptainer/blob/release-1.5/examples/arch/README.md">README.md</a>
-and the <a class="reference external" href="https://github.com/apptainer/apptainer/blob/release-1.5/examples/arch/">Arch Linux example</a>
+OS. Please refer to this <a class="reference external" href="https://github.com/apptainer/apptainer/blob/main/examples/arch/README.md">README.md</a>
+and the <a class="reference external" href="https://github.com/apptainer/apptainer/blob/main/examples/arch/">Arch Linux example</a>
 for more info.</p>
 </section>
 </section>
@@ -1123,6 +1138,9 @@ module to use.</p>
 <p>The OSVersion keyword is optional. It specifies the OS version you would
 like to use. It is only required if you have specified a %{OSVERSION}
 variable in the <code class="docutils literal notranslate"><span class="pre">MirrorURL</span></code> keyword.</p>
+<p>As with the <code class="docutils literal notranslate"><span class="pre">yum</span></code> / <code class="docutils literal notranslate"><span class="pre">dnf</span></code> module, the <code class="docutils literal notranslate"><span class="pre">%{BUILDARCH}</span></code> macro resolves
+to the architecture of the image being built, so it can be used in the
+<code class="docutils literal notranslate"><span class="pre">MirrorURL</span></code> in place of a hard-coded architecture path.</p>
 <div class="highlight-apptainer notranslate"><div class="highlight"><pre><span></span><span class="k">Include</span>: somepackage
 </pre></div>
 </div>

@@ -6,16 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>apptainer key &mdash; Apptainer User Guide 1.5 documentation</title>
+  <title>apptainer key &mdash; Apptainer User Guide main documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css" />
 
   
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=aaadad1f"></script>
+      <script src="../_static/documentation_options.js?v=a8da1a53"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/js/ga.js"></script>
@@ -71,6 +70,7 @@
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../bind_paths_and_mounts.html">Bind Paths and Mounts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overlay_containers.html">Overlay Containers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../persistent_overlays.html">Persistent Overlays</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../running_services.html">Instances - Running Services</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../environment_and_metadata.html">Environment and Metadata</a></li>
@@ -197,6 +197,7 @@
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sif_new.html">apptainer sif new</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sif_setprim.html">apptainer sif setprim</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sign.html">apptainer sign</a></li>
+<li class="toctree-l2"><a class="reference internal" href="apptainer_tag.html">apptainer tag</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_test.html">apptainer test</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_verify.html">apptainer verify</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_version.html">apptainer version</a></li>
@@ -255,26 +256,26 @@ $ apptainer key list --help
 </section>
 <section id="options">
 <h2>Options<a class="headerlink" href="#options" title="Link to this heading"></a></h2>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">h</span><span class="p">,</span> <span class="o">--</span><span class="n">help</span>   <span class="n">help</span> <span class="k">for</span> <span class="n">key</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">h</span><span class="p">,</span> <span class="o">--</span><span class="n">help</span><span class="p">[</span><span class="o">=</span><span class="n">true</span><span class="o">|</span><span class="n">false</span><span class="p">]</span>   <span class="n">help</span> <span class="k">for</span> <span class="n">key</span>
 </pre></div>
 </div>
 </section>
 <section id="see-also">
 <h2>SEE ALSO<a class="headerlink" href="#see-also" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="apptainer.html#apptainer"><span class="std std-ref">apptainer</span></a>   -</p></li>
+<li><p><a class="reference internal" href="apptainer.html#apptainer"><span class="std std-ref">apptainer</span></a>   -
+Linux container platform optimized for High Performance Computing (HPC) and
+Enterprise Performance Computing (EPC)</p></li>
+<li><p><a class="reference internal" href="apptainer_key_export.html#apptainer-key-export"><span class="std std-ref">apptainer key export</span></a>     - Export a public or private key into a specific file</p></li>
+<li><p><a class="reference internal" href="apptainer_key_import.html#apptainer-key-import"><span class="std std-ref">apptainer key import</span></a>     - Import a local key into the local or global keyring</p></li>
+<li><p><a class="reference internal" href="apptainer_key_list.html#apptainer-key-list"><span class="std std-ref">apptainer key list</span></a>         - List keys in your local or in the global keyring</p></li>
+<li><p><a class="reference internal" href="apptainer_key_newpair.html#apptainer-key-newpair"><span class="std std-ref">apptainer key newpair</span></a>   - Create a new key pair</p></li>
+<li><p><a class="reference internal" href="apptainer_key_pull.html#apptainer-key-pull"><span class="std std-ref">apptainer key pull</span></a>         - Download a public key from a key server</p></li>
+<li><p><a class="reference internal" href="apptainer_key_push.html#apptainer-key-push"><span class="std std-ref">apptainer key push</span></a>         - Upload a public key to a key server</p></li>
+<li><p><a class="reference internal" href="apptainer_key_remove.html#apptainer-key-remove"><span class="std std-ref">apptainer key remove</span></a>     - Remove a local public key from your local or the global keyring</p></li>
+<li><p><a class="reference internal" href="apptainer_key_search.html#apptainer-key-search"><span class="std std-ref">apptainer key search</span></a>     - Search for keys on a key server</p></li>
 </ul>
-<p>Linux container platform optimized for High Performance Computing (HPC) and
-Enterprise Performance Computing (EPC)
-* <a class="reference internal" href="apptainer_key_export.html#apptainer-key-export"><span class="std std-ref">apptainer key export</span></a>     - Export a public or private key into a specific file
-* <a class="reference internal" href="apptainer_key_import.html#apptainer-key-import"><span class="std std-ref">apptainer key import</span></a>     - Import a local key into the local or global keyring
-* <a class="reference internal" href="apptainer_key_list.html#apptainer-key-list"><span class="std std-ref">apptainer key list</span></a>         - List keys in your local or in the global keyring
-* <a class="reference internal" href="apptainer_key_newpair.html#apptainer-key-newpair"><span class="std std-ref">apptainer key newpair</span></a>   - Create a new key pair
-* <a class="reference internal" href="apptainer_key_pull.html#apptainer-key-pull"><span class="std std-ref">apptainer key pull</span></a>         - Download a public key from a key server
-* <a class="reference internal" href="apptainer_key_push.html#apptainer-key-push"><span class="std std-ref">apptainer key push</span></a>         - Upload a public key to a key server
-* <a class="reference internal" href="apptainer_key_remove.html#apptainer-key-remove"><span class="std std-ref">apptainer key remove</span></a>     - Remove a local public key from your local or the global keyring
-* <a class="reference internal" href="apptainer_key_search.html#apptainer-key-search"><span class="std std-ref">apptainer key search</span></a>     - Search for keys on a key server</p>
-<p><em>Auto generated by spf13/cobra on 23-Oct-2026</em></p>
+<p><em>Auto generated by spf13/cobra on 1-Dec-2026</em></p>
 </section>
 </section>
 

@@ -6,16 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Build Environment &mdash; Apptainer User Guide 1.5 documentation</title>
+  <title>Build Environment &mdash; Apptainer User Guide main documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/css/custom.css" />
 
   
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=aaadad1f"></script>
+      <script src="_static/documentation_options.js?v=a8da1a53"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/js/ga.js"></script>
@@ -94,6 +93,7 @@
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="bind_paths_and_mounts.html">Bind Paths and Mounts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overlay_containers.html">Overlay Containers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="persistent_overlays.html">Persistent Overlays</a></li>
 <li class="toctree-l1"><a class="reference internal" href="running_services.html">Instances - Running Services</a></li>
 <li class="toctree-l1"><a class="reference internal" href="environment_and_metadata.html">Environment and Metadata</a></li>
@@ -329,6 +329,8 @@ SIF image.</p>
 However, Apptainer will respect the environment variable <code class="docutils literal notranslate"><span class="pre">TMPDIR</span></code>, and
 both of these locations can be overridden by setting the environment
 variable <code class="docutils literal notranslate"><span class="pre">APPTAINER_TMPDIR</span></code>.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">/tmp</span></code> is on a <code class="docutils literal notranslate"><span class="pre">tmpfs</span></code> (in-memory) filesystem, the default
+temporary location is <code class="docutils literal notranslate"><span class="pre">/var/tmp</span></code> instead.</p>
 <p>The temporary directory used during a build must be on a filesystem that has
 enough space to hold the entire container image, uncompressed, including any
 temporary files that are created and later removed in the course of the build.
@@ -363,7 +365,7 @@ build. Note that environment variables are not passed into the build itself, and
 cannot be accessed in the <code class="docutils literal notranslate"><span class="pre">%post</span></code> section of a definition file. To pass values
 into a build, use the <a class="reference internal" href="definition_files.html#sec-templating"><span class="std std-ref">templating / build-args support</span></a>.</p>
 <p>Environment variables that control a build are generally associated with an
-equivalent CLI option. The order of precendence is:</p>
+equivalent CLI option. The order of precedence is:</p>
 <ol class="arabic simple">
 <li><p>If a flag is represented by both a CLI option and an environment variable,
 and both are set, the CLI option will take precedence. This is true for all

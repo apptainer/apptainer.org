@@ -6,16 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Build a Container &mdash; Apptainer User Guide 1.5 documentation</title>
+  <title>Build a Container &mdash; Apptainer User Guide main documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/css/custom.css" />
 
   
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=aaadad1f"></script>
+      <script src="_static/documentation_options.js?v=a8da1a53"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/js/ga.js"></script>
@@ -69,6 +68,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#build-arg-file"><code class="docutils literal notranslate"><span class="pre">--build-arg-file</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#warn-unused-build-args"><code class="docutils literal notranslate"><span class="pre">--warn-unused-build-args</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#data"><code class="docutils literal notranslate"><span class="pre">--data</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#overlay"><code class="docutils literal notranslate"><span class="pre">--overlay</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#encrypt"><code class="docutils literal notranslate"><span class="pre">--encrypt</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#fakeroot"><code class="docutils literal notranslate"><span class="pre">--fakeroot</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#force"><code class="docutils literal notranslate"><span class="pre">--force</span></code></a></li>
@@ -110,6 +110,7 @@
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="bind_paths_and_mounts.html">Bind Paths and Mounts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overlay_containers.html">Overlay Containers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="persistent_overlays.html">Persistent Overlays</a></li>
 <li class="toctree-l1"><a class="reference internal" href="running_services.html">Instances - Running Services</a></li>
 <li class="toctree-l1"><a class="reference internal" href="environment_and_metadata.html">Environment and Metadata</a></li>
@@ -443,6 +444,31 @@ returning fatal errors.</p>
 <h3><code class="docutils literal notranslate"><span class="pre">--data</span></code><a class="headerlink" href="#data" title="Link to this heading"></a></h3>
 <p>Build image with data partition instead of regular system partition.</p>
 <p>This sets the partition type to “Data”, and avoids adding scripts.</p>
+<p>The source can be a <code class="docutils literal notranslate"><span class="pre">.squashfs</span></code> file, an <code class="docutils literal notranslate"><span class="pre">.ext3</span></code> file, or a tar
+archive (<code class="docutils literal notranslate"><span class="pre">.tar</span></code>, <code class="docutils literal notranslate"><span class="pre">.tar.gz</span></code>, <code class="docutils literal notranslate"><span class="pre">.tar.xz</span></code>, <code class="docutils literal notranslate"><span class="pre">.tar.zst</span></code>, <code class="docutils literal notranslate"><span class="pre">.tar.lzo</span></code>).
+For tar archives the decompression is done on the fly, and for uncompressed
+<code class="docutils literal notranslate"><span class="pre">.tar</span></code> input several files may be concatenated on standard input (for
+example via <code class="docutils literal notranslate"><span class="pre">cat</span></code>, <code class="docutils literal notranslate"><span class="pre">zcat</span></code>, <code class="docutils literal notranslate"><span class="pre">xzcat</span></code>, <code class="docutils literal notranslate"><span class="pre">zstdcat</span></code> or <code class="docutils literal notranslate"><span class="pre">lzop</span> <span class="pre">-dc</span></code>) or
+passed with <code class="docutils literal notranslate"><span class="pre">-</span></code> as the source. Local files show a progress bar while they
+are read.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>build<span class="w"> </span>a<span class="w"> </span>data<span class="w"> </span>partition<span class="w"> </span>from<span class="w"> </span>a<span class="w"> </span>squashfs<span class="w"> </span>file
+<span class="gp">$ </span>apptainer<span class="w"> </span>build<span class="w"> </span>--data<span class="w"> </span>inputs.sif<span class="w"> </span>inputs.squashfs
+
+<span class="gp"># </span>build<span class="w"> </span>a<span class="w"> </span>data<span class="w"> </span>partition<span class="w"> </span>from<span class="w"> </span>a<span class="w"> </span>compressed<span class="w"> </span>tar<span class="w"> </span>archive
+<span class="gp">$ </span>apptainer<span class="w"> </span>build<span class="w"> </span>--data<span class="w"> </span>inputs.sif<span class="w"> </span>inputs.tar.gz
+
+<span class="gp"># </span>build<span class="w"> </span>a<span class="w"> </span>data<span class="w"> </span>partition<span class="w"> </span>from<span class="w"> </span>a<span class="w"> </span>tar<span class="w"> </span>archive<span class="w"> </span>passed<span class="w"> </span>on<span class="w"> </span>standard<span class="w"> </span>input
+<span class="gp">$ </span>tar<span class="w"> </span>-I<span class="w"> </span>zstd<span class="w"> </span>-cf<span class="w"> </span>-<span class="w"> </span>inputs/<span class="w"> </span><span class="p">|</span><span class="w"> </span>apptainer<span class="w"> </span>build<span class="w"> </span>--data<span class="w"> </span>inputs.sif<span class="w"> </span>-
+</pre></div>
+</div>
+</section>
+<section id="overlay">
+<h3><code class="docutils literal notranslate"><span class="pre">--overlay</span></code><a class="headerlink" href="#overlay" title="Link to this heading"></a></h3>
+<p>Build an overlay (thin) image containing only the files added, changed,
+or removed relative to a base image. See the <a class="reference internal" href="overlay_containers.html#id1"><span class="std std-ref">Overlay Containers</span></a> page for how to build an overlay, and to locate its base
+image at run time with the <code class="docutils literal notranslate"><span class="pre">--basepath</span></code> action option (or the
+<code class="docutils literal notranslate"><span class="pre">APPTAINER_BASEPATH</span></code> environment variable), including the registry and
+image-name placeholders.</p>
 </section>
 <section id="encrypt">
 <h3><code class="docutils literal notranslate"><span class="pre">--encrypt</span></code><a class="headerlink" href="#encrypt" title="Link to this heading"></a></h3>

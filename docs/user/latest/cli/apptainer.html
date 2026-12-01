@@ -6,16 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>apptainer &mdash; Apptainer User Guide 1.5 documentation</title>
+  <title>apptainer &mdash; Apptainer User Guide main documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css" />
 
   
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=aaadad1f"></script>
+      <script src="../_static/documentation_options.js?v=a8da1a53"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/js/ga.js"></script>
@@ -71,6 +70,7 @@
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../bind_paths_and_mounts.html">Bind Paths and Mounts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overlay_containers.html">Overlay Containers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../persistent_overlays.html">Persistent Overlays</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../running_services.html">Instances - Running Services</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../environment_and_metadata.html">Environment and Metadata</a></li>
@@ -197,6 +197,7 @@
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sif_new.html">apptainer sif new</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sif_setprim.html">apptainer sif setprim</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sign.html">apptainer sign</a></li>
+<li class="toctree-l2"><a class="reference internal" href="apptainer_tag.html">apptainer tag</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_test.html">apptainer test</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_verify.html">apptainer verify</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_version.html">apptainer version</a></li>
@@ -232,8 +233,10 @@
              
   <section id="apptainer">
 <span id="id1"></span><h1>apptainer<a class="headerlink" href="#apptainer" title="Link to this heading"></a></h1>
-<p>Linux container platform optimized for High Performance Computing (HPC) and
+<blockquote>
+<div><p>Linux container platform optimized for High Performance Computing (HPC) and
 Enterprise Performance Computing (EPC)</p>
+</div></blockquote>
 <section id="synopsis">
 <h2>Synopsis<a class="headerlink" href="#synopsis" title="Link to this heading"></a></h2>
 <blockquote>
@@ -256,14 +259,13 @@ $ apptainer help instance start
 </section>
 <section id="options">
 <h2>Options<a class="headerlink" href="#options" title="Link to this heading"></a></h2>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="o">--</span><span class="n">build</span><span class="o">-</span><span class="n">config</span>    <span class="n">use</span> <span class="n">configuration</span> <span class="n">needed</span> <span class="k">for</span> <span class="n">building</span> <span class="n">containers</span>
-<span class="o">-</span><span class="n">c</span><span class="p">,</span> <span class="o">--</span><span class="n">config</span> <span class="n">string</span>   <span class="n">specify</span> <span class="n">a</span> <span class="n">configuration</span> <span class="n">file</span> <span class="p">(</span><span class="k">for</span> <span class="n">root</span> <span class="ow">or</span> <span class="n">unprivileged</span> <span class="n">installation</span> <span class="n">only</span><span class="p">)</span> <span class="p">(</span><span class="n">default</span> <span class="s2">"/usr/local/etc/apptainer/apptainer.conf"</span><span class="p">)</span>
-<span class="o">-</span><span class="n">d</span><span class="p">,</span> <span class="o">--</span><span class="n">debug</span>           <span class="nb">print</span> <span class="n">debugging</span> <span class="n">information</span> <span class="p">(</span><span class="n">highest</span> <span class="n">verbosity</span><span class="p">)</span>
-<span class="o">-</span><span class="n">h</span><span class="p">,</span> <span class="o">--</span><span class="n">help</span>            <span class="n">help</span> <span class="k">for</span> <span class="n">apptainer</span>
-    <span class="o">--</span><span class="n">nocolor</span>         <span class="nb">print</span> <span class="n">without</span> <span class="n">color</span> <span class="n">output</span> <span class="p">(</span><span class="n">default</span> <span class="kc">False</span><span class="p">)</span>
-<span class="o">-</span><span class="n">q</span><span class="p">,</span> <span class="o">--</span><span class="n">quiet</span>           <span class="n">suppress</span> <span class="n">normal</span> <span class="n">output</span>
-<span class="o">-</span><span class="n">s</span><span class="p">,</span> <span class="o">--</span><span class="n">silent</span>          <span class="n">only</span> <span class="nb">print</span> <span class="n">errors</span>
-<span class="o">-</span><span class="n">v</span><span class="p">,</span> <span class="o">--</span><span class="n">verbose</span>         <span class="nb">print</span> <span class="n">additional</span> <span class="n">information</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">c</span><span class="p">,</span> <span class="o">--</span><span class="n">config</span> <span class="n">string</span>          <span class="n">specify</span> <span class="n">a</span> <span class="n">configuration</span> <span class="n">file</span> <span class="p">(</span><span class="k">for</span> <span class="n">root</span> <span class="ow">or</span> <span class="n">unprivileged</span> <span class="n">installation</span> <span class="n">only</span><span class="p">)</span> <span class="p">(</span><span class="n">default</span> <span class="s2">"/usr/local/etc/apptainer/apptainer.conf"</span><span class="p">)</span>
+<span class="o">-</span><span class="n">d</span><span class="p">,</span> <span class="o">--</span><span class="n">debug</span><span class="p">[</span><span class="o">=</span><span class="n">true</span><span class="o">|</span><span class="n">false</span><span class="p">]</span>     <span class="nb">print</span> <span class="n">debugging</span> <span class="n">information</span> <span class="p">(</span><span class="n">highest</span> <span class="n">verbosity</span><span class="p">)</span>
+<span class="o">-</span><span class="n">h</span><span class="p">,</span> <span class="o">--</span><span class="n">help</span><span class="p">[</span><span class="o">=</span><span class="n">true</span><span class="o">|</span><span class="n">false</span><span class="p">]</span>      <span class="n">help</span> <span class="k">for</span> <span class="n">apptainer</span>
+    <span class="o">--</span><span class="n">nocolor</span><span class="p">[</span><span class="o">=</span><span class="n">true</span><span class="o">|</span><span class="n">false</span><span class="p">]</span>   <span class="nb">print</span> <span class="n">without</span> <span class="n">color</span> <span class="n">output</span> <span class="p">(</span><span class="n">default</span> <span class="kc">False</span><span class="p">)</span>
+<span class="o">-</span><span class="n">q</span><span class="p">,</span> <span class="o">--</span><span class="n">quiet</span><span class="p">[</span><span class="o">=</span><span class="n">true</span><span class="o">|</span><span class="n">false</span><span class="p">]</span>     <span class="n">suppress</span> <span class="n">normal</span> <span class="n">output</span>
+<span class="o">-</span><span class="n">s</span><span class="p">,</span> <span class="o">--</span><span class="n">silent</span><span class="p">[</span><span class="o">=</span><span class="n">true</span><span class="o">|</span><span class="n">false</span><span class="p">]</span>    <span class="n">only</span> <span class="nb">print</span> <span class="n">errors</span>
+<span class="o">-</span><span class="n">v</span><span class="p">,</span> <span class="o">--</span><span class="n">verbose</span><span class="p">[</span><span class="o">=</span><span class="n">true</span><span class="o">|</span><span class="n">false</span><span class="p">]</span>   <span class="nb">print</span> <span class="n">additional</span> <span class="n">information</span>
 </pre></div>
 </div>
 </section>
@@ -275,7 +277,7 @@ $ apptainer help instance start
 <li><p><a class="reference internal" href="apptainer_capability.html#apptainer-capability"><span class="std std-ref">apptainer capability</span></a>     - Manage Linux capabilities for users and groups</p></li>
 <li><p><a class="reference internal" href="apptainer_checkpoint.html#apptainer-checkpoint"><span class="std std-ref">apptainer checkpoint</span></a>     - Manage container checkpoint state (experimental)</p></li>
 <li><p><a class="reference internal" href="apptainer_config.html#apptainer-config"><span class="std std-ref">apptainer config</span></a>     - Manage various apptainer configuration (root user only)</p></li>
-<li><p><a class="reference internal" href="apptainer_delete.html#apptainer-delete"><span class="std std-ref">apptainer delete</span></a>     - Deletes requested image from the library</p></li>
+<li><p><a class="reference internal" href="apptainer_delete.html#apptainer-delete"><span class="std std-ref">apptainer delete</span></a>     - Deletes requested image from a URI</p></li>
 <li><p><a class="reference internal" href="apptainer_exec.html#apptainer-exec"><span class="std std-ref">apptainer exec</span></a>         - Run a command within a container</p></li>
 <li><p><a class="reference internal" href="apptainer_inspect.html#apptainer-inspect"><span class="std std-ref">apptainer inspect</span></a>   - Show metadata for an image</p></li>
 <li><p><a class="reference internal" href="apptainer_instance.html#apptainer-instance"><span class="std std-ref">apptainer instance</span></a>         - Manage containers running as services</p></li>
@@ -285,20 +287,21 @@ $ apptainer help instance start
 <li><p><a class="reference internal" href="apptainer_overlay.html#apptainer-overlay"><span class="std std-ref">apptainer overlay</span></a>   - Manage an EXT3 writable overlay image</p></li>
 <li><p><a class="reference internal" href="apptainer_plugin.html#apptainer-plugin"><span class="std std-ref">apptainer plugin</span></a>     - Manage Apptainer plugins</p></li>
 <li><p><a class="reference internal" href="apptainer_pull.html#apptainer-pull"><span class="std std-ref">apptainer pull</span></a>         - Pull an image from a URI</p></li>
-<li><p><a class="reference internal" href="apptainer_push.html#apptainer-push"><span class="std std-ref">apptainer push</span></a>         - Upload image to the provided URI</p></li>
+<li><p><a class="reference internal" href="apptainer_push.html#apptainer-push"><span class="std std-ref">apptainer push</span></a>         - Upload image(s) to the provided URI</p></li>
 <li><p><a class="reference internal" href="apptainer_registry.html#apptainer-registry"><span class="std std-ref">apptainer registry</span></a>         - Manage authentication to OCI/Docker registries</p></li>
 <li><p><a class="reference internal" href="apptainer_remote.html#apptainer-remote"><span class="std std-ref">apptainer remote</span></a>     - Manage apptainer remote endpoints</p></li>
 <li><p><a class="reference internal" href="apptainer_run.html#apptainer-run"><span class="std std-ref">apptainer run</span></a>   - Run the user-defined default command within a container</p></li>
 <li><p><a class="reference internal" href="apptainer_run-help.html#apptainer-run-help"><span class="std std-ref">apptainer run-help</span></a>         - Show the user-defined help for an image</p></li>
-<li><p><a class="reference internal" href="apptainer_search.html#apptainer-search"><span class="std std-ref">apptainer search</span></a>     - Search a Container Library for images</p></li>
+<li><p><a class="reference internal" href="apptainer_search.html#apptainer-search"><span class="std std-ref">apptainer search</span></a>     - Search a Container Library or Registry for images</p></li>
 <li><p><a class="reference internal" href="apptainer_shell.html#apptainer-shell"><span class="std std-ref">apptainer shell</span></a>       - Run a shell within a container</p></li>
 <li><p><a class="reference internal" href="apptainer_sif.html#apptainer-sif"><span class="std std-ref">apptainer sif</span></a>   - Manipulate Singularity Image Format (SIF) images</p></li>
 <li><p><a class="reference internal" href="apptainer_sign.html#apptainer-sign"><span class="std std-ref">apptainer sign</span></a>         - Add digital signature(s) to an image</p></li>
+<li><p><a class="reference internal" href="apptainer_tag.html#apptainer-tag"><span class="std std-ref">apptainer tag</span></a>   - Tag image in the provided URI</p></li>
 <li><p><a class="reference internal" href="apptainer_test.html#apptainer-test"><span class="std std-ref">apptainer test</span></a>         - Run the user-defined tests within a container</p></li>
 <li><p><a class="reference internal" href="apptainer_verify.html#apptainer-verify"><span class="std std-ref">apptainer verify</span></a>     - Verify digital signature(s) within an image</p></li>
 <li><p><a class="reference internal" href="apptainer_version.html#apptainer-version"><span class="std std-ref">apptainer version</span></a>   - Show the version for Apptainer</p></li>
 </ul>
-<p><em>Auto generated by spf13/cobra on 23-Oct-2026</em></p>
+<p><em>Auto generated by spf13/cobra on 1-Dec-2026</em></p>
 </section>
 </section>
 

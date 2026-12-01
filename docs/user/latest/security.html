@@ -6,16 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Security in Apptainer &mdash; Apptainer User Guide 1.5 documentation</title>
+  <title>Security in Apptainer &mdash; Apptainer User Guide main documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/css/custom.css" />
 
   
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=aaadad1f"></script>
+      <script src="_static/documentation_options.js?v=a8da1a53"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/js/ga.js"></script>
@@ -79,6 +78,7 @@
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="bind_paths_and_mounts.html">Bind Paths and Mounts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overlay_containers.html">Overlay Containers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="persistent_overlays.html">Persistent Overlays</a></li>
 <li class="toctree-l1"><a class="reference internal" href="running_services.html">Instances - Running Services</a></li>
 <li class="toctree-l1"><a class="reference internal" href="environment_and_metadata.html">Environment and Metadata</a></li>
@@ -239,7 +239,7 @@ Security experts generally argue that it is better to have the
 scrutiny than to have “security by obscurity”,
 but urgently responding to those vulnerabilities causes additional
 administrator effort and can cause disruption to operations.
-See the <a class="reference external" href="https://apptainer.org/docs/admin/1.5/user_namespace.html#disabling-network-namespaces">User Namespaces section</a>
+See the <a class="reference external" href="https://apptainer.org/docs/admin/main/user_namespace.html#disabling-network-namespaces">User Namespaces section</a>
 of the admin guide for details about mitigating the impact of user
 namespace vulnerabilities through disabling network namespaces.</p></li>
 </ul>
@@ -316,7 +316,7 @@ which also avoids decrypting contents to disk.</p>
 <p>System administrators who manage Apptainer can use configuration
 files to set security restrictions, grant or revoke a user’s
 capabilities, manage resources, authorize containers, etc.</p>
-<p>For details see the <a class="reference external" href="https://apptainer.org/docs/admin/1.5/security.html">Security section</a>
+<p>For details see the <a class="reference external" href="https://apptainer.org/docs/admin/main/security.html">Security section</a>
 of the admin guide.</p>
 </section>
 </section>

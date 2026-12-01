@@ -6,16 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>apptainer search &mdash; Apptainer User Guide 1.5 documentation</title>
+  <title>apptainer search &mdash; Apptainer User Guide main documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css" />
 
   
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=aaadad1f"></script>
+      <script src="../_static/documentation_options.js?v=a8da1a53"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/js/ga.js"></script>
@@ -71,6 +70,7 @@
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../bind_paths_and_mounts.html">Bind Paths and Mounts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overlay_containers.html">Overlay Containers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../persistent_overlays.html">Persistent Overlays</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../running_services.html">Instances - Running Services</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../environment_and_metadata.html">Environment and Metadata</a></li>
@@ -197,6 +197,7 @@
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sif_new.html">apptainer sif new</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sif_setprim.html">apptainer sif setprim</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sign.html">apptainer sign</a></li>
+<li class="toctree-l2"><a class="reference internal" href="apptainer_tag.html">apptainer tag</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_test.html">apptainer test</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_verify.html">apptainer verify</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_version.html">apptainer version</a></li>
@@ -232,13 +233,14 @@
              
   <section id="apptainer-search">
 <span id="id1"></span><h1>apptainer search<a class="headerlink" href="#apptainer-search" title="Link to this heading"></a></h1>
-<p>Search a Container Library for images</p>
+<p>Search a Container Library or Registry for images</p>
 <section id="synopsis">
 <h2>Synopsis<a class="headerlink" href="#synopsis" title="Link to this heading"></a></h2>
 <blockquote>
-<div><p>Search a Container Library for container images matching the search query.
+<div><p>Search a Container Library or Registry for container images matching the search
+query, or the registry or restricted to a repository within the registry.
 You can specify an alternate architecture, and/or limit
-the results to only signed images.</p>
+the results to only signed images (Container Library only).</p>
 </div></blockquote>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">apptainer</span> <span class="n">search</span> <span class="p">[</span><span class="n">search</span> <span class="n">options</span><span class="o">...</span><span class="p">]</span> <span class="o">&lt;</span><span class="n">search_query</span><span class="o">&gt;</span>
 </pre></div>
@@ -249,26 +251,29 @@ the results to only signed images.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ apptainer search lolcow
 $ apptainer search --arch arm64 alpine
 $ apptainer search --signed tensorflow
+
+In supported OCI registry
+$ apptainer search --arch arm64 oras://registry/alpine
 </pre></div>
 </div>
 </section>
 <section id="options">
 <h2>Options<a class="headerlink" href="#options" title="Link to this heading"></a></h2>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="o">--</span><span class="n">arch</span> <span class="n">string</span>      <span class="n">architecture</span> <span class="n">to</span> <span class="n">search</span> <span class="k">for</span> <span class="p">(</span><span class="n">default</span> <span class="s2">"amd64"</span><span class="p">)</span>
-<span class="o">-</span><span class="n">h</span><span class="p">,</span> <span class="o">--</span><span class="n">help</span>             <span class="n">help</span> <span class="k">for</span> <span class="n">search</span>
-    <span class="o">--</span><span class="n">library</span> <span class="n">string</span>   <span class="n">URI</span> <span class="k">for</span> <span class="n">library</span> <span class="n">to</span> <span class="n">search</span>
-    <span class="o">--</span><span class="n">signed</span>           <span class="n">search</span> <span class="k">for</span> <span class="n">only</span> <span class="n">signed</span> <span class="n">images</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="o">--</span><span class="n">arch</span> <span class="n">string</span>           <span class="n">architecture</span> <span class="n">to</span> <span class="n">search</span> <span class="k">for</span> <span class="p">(</span><span class="n">default</span> <span class="s2">"amd64"</span><span class="p">)</span>
+<span class="o">-</span><span class="n">h</span><span class="p">,</span> <span class="o">--</span><span class="n">help</span><span class="p">[</span><span class="o">=</span><span class="n">true</span><span class="o">|</span><span class="n">false</span><span class="p">]</span>     <span class="n">help</span> <span class="k">for</span> <span class="n">search</span>
+    <span class="o">--</span><span class="n">library</span> <span class="n">string</span>        <span class="n">URI</span> <span class="k">for</span> <span class="n">library</span> <span class="n">to</span> <span class="n">search</span>
+    <span class="o">--</span><span class="n">signed</span><span class="p">[</span><span class="o">=</span><span class="n">true</span><span class="o">|</span><span class="n">false</span><span class="p">]</span>   <span class="n">search</span> <span class="k">for</span> <span class="n">only</span> <span class="n">signed</span> <span class="n">images</span>
 </pre></div>
 </div>
 </section>
 <section id="see-also">
 <h2>SEE ALSO<a class="headerlink" href="#see-also" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="apptainer.html#apptainer"><span class="std std-ref">apptainer</span></a>   -</p></li>
+<li><p><a class="reference internal" href="apptainer.html#apptainer"><span class="std std-ref">apptainer</span></a>   -
+Linux container platform optimized for High Performance Computing (HPC) and
+Enterprise Performance Computing (EPC)</p></li>
 </ul>
-<p>Linux container platform optimized for High Performance Computing (HPC) and
-Enterprise Performance Computing (EPC)</p>
-<p><em>Auto generated by spf13/cobra on 23-Oct-2026</em></p>
+<p><em>Auto generated by spf13/cobra on 1-Dec-2026</em></p>
 </section>
 </section>
 

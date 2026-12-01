@@ -6,16 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>apptainer push &mdash; Apptainer User Guide 1.5 documentation</title>
+  <title>apptainer push &mdash; Apptainer User Guide main documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css" />
 
   
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=aaadad1f"></script>
+      <script src="../_static/documentation_options.js?v=a8da1a53"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/js/ga.js"></script>
@@ -71,6 +70,7 @@
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../bind_paths_and_mounts.html">Bind Paths and Mounts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overlay_containers.html">Overlay Containers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../persistent_overlays.html">Persistent Overlays</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../running_services.html">Instances - Running Services</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../environment_and_metadata.html">Environment and Metadata</a></li>
@@ -197,6 +197,7 @@
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sif_new.html">apptainer sif new</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sif_setprim.html">apptainer sif setprim</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sign.html">apptainer sign</a></li>
+<li class="toctree-l2"><a class="reference internal" href="apptainer_tag.html">apptainer tag</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_test.html">apptainer test</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_verify.html">apptainer verify</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_version.html">apptainer version</a></li>
@@ -232,23 +233,26 @@
              
   <section id="apptainer-push">
 <span id="id1"></span><h1>apptainer push<a class="headerlink" href="#apptainer-push" title="Link to this heading"></a></h1>
-<p>Upload image to the provided URI</p>
+<p>Upload image(s) to the provided URI</p>
 <section id="synopsis">
 <h2>Synopsis<a class="headerlink" href="#synopsis" title="Link to this heading"></a></h2>
 <blockquote>
-<div><p>The ‘push’ command allows you to upload a SIF container to a given
-URI.  Supported URIs include:</p>
+<div><p>The ‘push’ command allows you to upload a SIF container or containers
+to a given URI.  Supported URIs include:</p>
 <dl class="simple">
 <dt>library:</dt><dd><p>library://user/collection/container[:tag]</p>
 </dd>
 <dt>oras:</dt><dd><p>oras://registry/namespace/image:tag</p>
 </dd>
 </dl>
+<p>Pushing multiple images with different architectures (multi-arch) to an
+oras URI creates an image index with all the pushed images included.
+Each image also gets a temporary arch-specific tag created in the push.</p>
 <p>NOTE: It’s always good practice to sign your containers before
 pushing them to the library. An auth token is required to push to the library,
 so you may need to configure it first with ‘apptainer remote’.</p>
 </div></blockquote>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">apptainer</span> <span class="n">push</span> <span class="p">[</span><span class="n">push</span> <span class="n">options</span><span class="o">...</span><span class="p">]</span> <span class="o">&lt;</span><span class="n">image</span><span class="o">&gt;</span> <span class="o">&lt;</span><span class="n">URI</span><span class="o">&gt;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">apptainer</span> <span class="n">push</span> <span class="p">[</span><span class="n">push</span> <span class="n">options</span><span class="o">...</span><span class="p">]</span> <span class="o">&lt;</span><span class="n">image</span><span class="o">&gt;</span> <span class="o">...</span> <span class="o">&lt;</span><span class="n">URI</span><span class="o">&gt;</span>
 </pre></div>
 </div>
 </section>
@@ -259,29 +263,33 @@ $ apptainer push /home/user/my.sif library://user/collection/my.sif:latest
 
 To supported OCI registry
 $ apptainer push /home/user/my.sif oras://registry/namespace/image:tag
+
+Multiple architectures
+$ apptainer push image-amd64.sif image-arm64.sif oras://registry/image
 </pre></div>
 </div>
 </section>
 <section id="options">
 <h2>Options<a class="headerlink" href="#options" title="Link to this heading"></a></h2>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">U</span><span class="p">,</span> <span class="o">--</span><span class="n">allow</span><span class="o">-</span><span class="n">unsigned</span>       <span class="n">do</span> <span class="ow">not</span> <span class="n">require</span> <span class="n">a</span> <span class="n">signed</span> <span class="n">container</span> <span class="n">image</span>
-    <span class="o">--</span><span class="n">authfile</span> <span class="n">string</span>      <span class="n">Docker</span><span class="o">-</span><span class="n">style</span> <span class="n">authentication</span> <span class="n">file</span> <span class="n">to</span> <span class="n">use</span> <span class="k">for</span> <span class="n">writing</span><span class="o">/</span><span class="n">reading</span> <span class="n">OCI</span> <span class="n">registry</span> <span class="n">credentials</span>
-<span class="o">-</span><span class="n">D</span><span class="p">,</span> <span class="o">--</span><span class="n">description</span> <span class="n">string</span>   <span class="n">description</span> <span class="k">for</span> <span class="n">container</span> <span class="n">image</span> <span class="p">(</span><span class="n">library</span><span class="p">:</span><span class="o">//</span> <span class="n">only</span><span class="p">)</span>
-    <span class="o">--</span><span class="n">docker</span><span class="o">-</span><span class="n">host</span> <span class="n">string</span>   <span class="n">specify</span> <span class="n">a</span> <span class="n">custom</span> <span class="n">Docker</span> <span class="n">daemon</span> <span class="n">host</span>
-<span class="o">-</span><span class="n">h</span><span class="p">,</span> <span class="o">--</span><span class="n">help</span>                 <span class="n">help</span> <span class="k">for</span> <span class="n">push</span>
-    <span class="o">--</span><span class="n">library</span> <span class="n">string</span>       <span class="n">the</span> <span class="n">library</span> <span class="n">to</span> <span class="n">push</span> <span class="n">to</span>
-    <span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">https</span>             <span class="n">use</span> <span class="n">http</span> <span class="n">instead</span> <span class="n">of</span> <span class="n">https</span> <span class="k">for</span> <span class="n">docker</span><span class="p">:</span><span class="o">//</span> <span class="n">oras</span><span class="p">:</span><span class="o">//</span> <span class="ow">and</span> <span class="n">library</span><span class="p">:</span><span class="o">//&lt;</span><span class="n">hostname</span><span class="o">&gt;/...</span> <span class="n">URIs</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">U</span><span class="p">,</span> <span class="o">--</span><span class="n">allow</span><span class="o">-</span><span class="n">unsigned</span><span class="p">[</span><span class="o">=</span><span class="n">true</span><span class="o">|</span><span class="n">false</span><span class="p">]</span>   <span class="n">do</span> <span class="ow">not</span> <span class="n">require</span> <span class="n">a</span> <span class="n">signed</span> <span class="n">container</span> <span class="n">image</span>
+    <span class="o">--</span><span class="n">annotation</span> <span class="n">stringArray</span>        <span class="n">annotation</span> <span class="k">for</span> <span class="n">container</span> <span class="n">image</span> <span class="p">(</span><span class="n">oras</span><span class="p">:</span><span class="o">//</span> <span class="n">only</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">val</span> <span class="nb">format</span><span class="p">)</span>
+    <span class="o">--</span><span class="n">authfile</span> <span class="n">string</span>               <span class="n">Docker</span><span class="o">-</span><span class="n">style</span> <span class="n">authentication</span> <span class="n">file</span> <span class="n">to</span> <span class="n">use</span> <span class="k">for</span> <span class="n">writing</span><span class="o">/</span><span class="n">reading</span> <span class="n">OCI</span> <span class="n">registry</span> <span class="n">credentials</span>
+<span class="o">-</span><span class="n">D</span><span class="p">,</span> <span class="o">--</span><span class="n">description</span> <span class="n">string</span>            <span class="n">description</span> <span class="k">for</span> <span class="n">container</span> <span class="n">image</span> <span class="p">(</span><span class="n">library</span><span class="p">:</span><span class="o">//</span> <span class="ow">and</span> <span class="n">oras</span><span class="p">:</span><span class="o">//</span> <span class="n">only</span><span class="p">)</span>
+    <span class="o">--</span><span class="n">docker</span><span class="o">-</span><span class="n">host</span> <span class="n">string</span>            <span class="n">specify</span> <span class="n">a</span> <span class="n">custom</span> <span class="n">Docker</span> <span class="n">daemon</span> <span class="n">host</span>
+<span class="o">-</span><span class="n">h</span><span class="p">,</span> <span class="o">--</span><span class="n">help</span><span class="p">[</span><span class="o">=</span><span class="n">true</span><span class="o">|</span><span class="n">false</span><span class="p">]</span>             <span class="n">help</span> <span class="k">for</span> <span class="n">push</span>
+    <span class="o">--</span><span class="n">library</span> <span class="n">string</span>                <span class="n">the</span> <span class="n">library</span> <span class="n">to</span> <span class="n">push</span> <span class="n">to</span>
+    <span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">https</span><span class="p">[</span><span class="o">=</span><span class="n">true</span><span class="o">|</span><span class="n">false</span><span class="p">]</span>         <span class="n">use</span> <span class="n">http</span> <span class="n">instead</span> <span class="n">of</span> <span class="n">https</span> <span class="k">for</span> <span class="n">docker</span><span class="p">:</span><span class="o">//</span> <span class="n">oras</span><span class="p">:</span><span class="o">//</span> <span class="ow">and</span> <span class="n">library</span><span class="p">:</span><span class="o">//&lt;</span><span class="n">hostname</span><span class="o">&gt;/...</span> <span class="n">URIs</span>
 </pre></div>
 </div>
 </section>
 <section id="see-also">
 <h2>SEE ALSO<a class="headerlink" href="#see-also" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="apptainer.html#apptainer"><span class="std std-ref">apptainer</span></a>   -</p></li>
+<li><p><a class="reference internal" href="apptainer.html#apptainer"><span class="std std-ref">apptainer</span></a>   -
+Linux container platform optimized for High Performance Computing (HPC) and
+Enterprise Performance Computing (EPC)</p></li>
 </ul>
-<p>Linux container platform optimized for High Performance Computing (HPC) and
-Enterprise Performance Computing (EPC)</p>
-<p><em>Auto generated by spf13/cobra on 23-Oct-2026</em></p>
+<p><em>Auto generated by spf13/cobra on 1-Dec-2026</em></p>
 </section>
 </section>
 

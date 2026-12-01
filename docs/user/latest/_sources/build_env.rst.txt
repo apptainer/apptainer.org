@@ -226,6 +226,9 @@ However, {Project} will respect the environment variable ``TMPDIR``, and
 both of these locations can be overridden by setting the environment
 variable ``{ENVPREFIX}_TMPDIR``.
 
+If ``/tmp`` is on a ``tmpfs`` (in-memory) filesystem, the default
+temporary location is ``/var/tmp`` instead.
+
 The temporary directory used during a build must be on a filesystem that has
 enough space to hold the entire container image, uncompressed, including any
 temporary files that are created and later removed in the course of the build.
@@ -267,7 +270,7 @@ cannot be accessed in the ``%post`` section of a definition file. To pass values
 into a build, use the :ref:`templating / build-args support <sec:templating>`.
 
 Environment variables that control a build are generally associated with an
-equivalent CLI option. The order of precendence is:
+equivalent CLI option. The order of precedence is:
 
 #. If a flag is represented by both a CLI option and an environment variable,
    and both are set, the CLI option will take precedence. This is true for all

@@ -50,12 +50,20 @@ below with their respective functionality.
 ``B``
 =====
 
+#. **{ENVPREFIX}_BASEPATH**: Comma-separated list of paths to search for
+   the base image of an overlay-only image built with
+   ``{command} build --overlay``, so it can be combined with the overlay
+   automatically at run time. Equivalent to the ``--basepath`` action
+   option; see :ref:`--basepath <sec:basepath>`.
+
 #. **{ENVPREFIX}_BIND** and **{ENVPREFIX}_BINDPATH**: Comma separated
    string ``source:<dest>`` list of paths to bind between the host and
-   the container, applied in that order.
-   Note that ``{ENVPREFIX}_BIND`` is also automatically set inside a
-   container to list all the paths bound to it, so that by default all
-   the same binds will be applied to nested {command} commands.
+   the container.  Both are read and the paths from them are combined,
+   in that order.
+   Note that only ``{ENVPREFIX}_BIND`` is automatically set inside a
+   container, listing all the paths bound to it (from both variables,
+   ``--bind``, and ``--mount``), so that by default all the same binds
+   will be applied to nested {command} commands.
 
 #. **{ENVPREFIX}_BLKIO_WEIGHT**: Specify a relative weight for block
    device access during contention. Range 10-1000. Default is 0 (disabled).
@@ -338,7 +346,7 @@ below with their respective functionality.
 #. **{ENVPREFIX}_NETWORK_ARGS**: To specify the network arguments to
    pass to CNI plugins.
 
-#. **{ENVPREFIX}_NOCOLOR**: Print mesages without color output.
+#. **{ENVPREFIX}_NOCOLOR**: Print messages without color output.
    Default is set to false unless stderr is not a terminal.
 
 #. **{ENVPREFIX}_NOENV**: List of environment variables to block from
@@ -910,6 +918,16 @@ The MirrorURL keyword is mandatory. It specifies the URI to use as a
 mirror to download the OS. If you define the ``OSVersion`` keyword, then
 you can use it in the URI as in the example above.
 
+In addition to ``%{OSVERSION}``, the ``%{BUILDARCH}`` macro resolves to the
+architecture of the image currently being built. This is useful when the
+mirror's layout is organized by architecture, so the same definition file
+can be used to build for different architectures (for example when using
+``{command} build --arch``), without hard-coding the architecture path:
+
+.. code:: {command}
+
+   MirrorURL: http://repo.almalinux.org/almalinux/%{OSVERSION}/BaseOS/%{BUILDARCH}/
+
 .. code:: {command}
 
    Include: dnf
@@ -1137,6 +1155,10 @@ module to use.
 The OSVersion keyword is optional. It specifies the OS version you would
 like to use. It is only required if you have specified a %{OSVERSION}
 variable in the ``MirrorURL`` keyword.
+
+As with the ``yum`` / ``dnf`` module, the ``%{BUILDARCH}`` macro resolves
+to the architecture of the image being built, so it can be used in the
+``MirrorURL`` in place of a hard-coded architecture path.
 
 .. code:: {command}
 

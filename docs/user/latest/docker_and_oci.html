@@ -6,16 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Support for Docker and OCI Containers &mdash; Apptainer User Guide 1.5 documentation</title>
+  <title>Support for Docker and OCI Containers &mdash; Apptainer User Guide main documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/css/custom.css" />
 
   
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=aaadad1f"></script>
+      <script src="_static/documentation_options.js?v=a8da1a53"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/js/ga.js"></script>
@@ -71,6 +70,7 @@
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="bind_paths_and_mounts.html">Bind Paths and Mounts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overlay_containers.html">Overlay Containers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="persistent_overlays.html">Persistent Overlays</a></li>
 <li class="toctree-l1"><a class="reference internal" href="running_services.html">Instances - Running Services</a></li>
 <li class="toctree-l1"><a class="reference internal" href="environment_and_metadata.html">Environment and Metadata</a></li>
@@ -210,10 +210,11 @@ local Docker daemon.</p></li>
 </ul>
 <p>This section will highlight these workflows, and discuss the limitations
 and best practices to keep in mind when creating containers targeting
-both Docker and Apptainer.</p>
+both Docker and Apptainer. For details on working with ORAS registries,
+see <a class="reference internal" href="registry.html#registry-working-with-oras-registries"><span class="std std-ref">Working with ORAS Registries</span></a> in the <a class="reference internal" href="registry.html#registry"><span class="std std-ref">registry</span></a> section.</p>
 <p>Apptainer can also run nested inside a Docker container, although it
 requires adding some runtime options to the docker command.  For details
-see the <a class="reference external" href="https://apptainer.org/docs/admin/1.5/installation.html#running-inside-docker">admin guide</a>.</p>
+see the <a class="reference external" href="https://apptainer.org/docs/admin/main/installation.html#running-inside-docker">admin guide</a>.</p>
 <section id="containers-from-docker-hub">
 <h2>Containers From Docker Hub<a class="headerlink" href="#containers-from-docker-hub" title="Link to this heading"></a></h2>
 <p>Docker Hub is the most common place that projects publish public
@@ -600,7 +601,7 @@ will likely fail:</p>
 </div>
 <p>However, Apptainer is able to make use of CPU emulation with QEMU, and the Linux
 kernel’s binfmt_misc mechanism, to run containers that do not match the host CPU.</p>
-<p>An adminstrator can configure emulation support by installing distribution
+<p>An administrator can configure emulation support by installing distribution
 packages, or using the <a class="reference external" href="https://github.com/multiarch/qemu-user-static">multiarch/qemu-user-static</a> container from Docker Hub:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apptainer<span class="w"> </span>run<span class="w"> </span>docker://multiarch/qemu-user-static<span class="w"> </span>--reset<span class="w"> </span>-p<span class="w"> </span>yes
 </pre></div>
@@ -609,6 +610,15 @@ packages, or using the <a class="reference external" href="https://github.com/mu
 <p class="admonition-title">Note</p>
 <p>Running this container with sudo will modify system configuration files, and
 register binaries on the host.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The “multiarch” image above is only available for amd64, if you are running on
+arm64 you can use <a class="reference external" href="https://github.com/tonistiigi/binfmt">tonistiigi/binfmt</a>
+container instead, to the same effect (it is also using qemu-user-static):</p>
+</div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apptainer<span class="w"> </span>run<span class="w"> </span>docker://tonistiigi/binfmt<span class="w"> </span>--install<span class="w"> </span>all
+</pre></div>
 </div>
 <p>It is now possible to run containers for other architectures:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>The<span class="w"> </span>host<span class="w"> </span>system<span class="w"> </span>is<span class="w"> </span>an<span class="w"> </span>AMD64<span class="w"> </span>/<span class="w"> </span>x86_64<span class="w"> </span>machine
@@ -1023,7 +1033,7 @@ variables. To avoid the extra evaluation of variables that Apptainer
 performs you can:</p>
 <ul class="simple">
 <li><p>Follow the instructions in the <a class="reference internal" href="environment_and_metadata.html#escaping-environment"><span class="std std-ref">Escaping and Evaluation of Environment Variables</span></a> section to
-explictly escape environment variables.</p></li>
+explicitly escape environment variables.</p></li>
 <li><p>Use the <code class="docutils literal notranslate"><span class="pre">--no-eval</span></code> flag.</p></li>
 </ul>
 <p><code class="docutils literal notranslate"><span class="pre">--no-eval</span></code> prevents Apptainer from evaluating environment variables on
