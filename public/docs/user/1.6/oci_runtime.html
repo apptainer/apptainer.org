@@ -1,0 +1,995 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OCI Runtime Support &mdash; Apptainer User Guide main documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="shortcut icon" href="_static/favicon.ico"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=a8da1a53"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/js/ga.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Apptainer and MPI applications" href="mpi.html" />
+    <link rel="prev" title="Support for Docker and OCI Containers" href="docker_and_oci.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Apptainer User Guide
+              <img src="_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction to Apptainer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="security.html">Security in Apptainer</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build_a_container.html">Build a container</a></li>
+<li class="toctree-l1"><a class="reference internal" href="definition_files.html">The Definition File</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build_env.html">Build Environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fakeroot.html">Fakeroot feature</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="signNverify.html">Sign and Verify</a></li>
+<li class="toctree-l1"><a class="reference internal" href="key_commands.html">Key management commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="encryption.html">Encrypted Containers</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="endpoint.html">Remote Endpoints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keyserver.html">Keyserver Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="registry.html">OCI Registries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="library_api.html">Library API Registries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="peertopeer.html">IPFS Peer-To-Peer Clusters</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="bind_paths_and_mounts.html">Bind Paths and Mounts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overlay_containers.html">Overlay Containers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent_overlays.html">Persistent Overlays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="running_services.html">Instances - Running Services</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_and_metadata.html">Environment and Metadata</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="security_options.html">Security Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="networking.html">Network Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cgroups.html">Limiting Container Resources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="checkpoint.html">Application Checkpointing</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="singularity_compatibility.html">Singularity Compatibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="docker_and_oci.html">Support for Docker / OCI Containers</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">OCI Runtime Support</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#overview">Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#authentication-with-oci-registries">Authentication with OCI registries</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#mounted-oci-filesystem-bundles">Mounted OCI Filesystem Bundles</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#mounting-an-oci-filesystem-bundle">Mounting an OCI Filesystem Bundle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#content-of-an-oci-compliant-filesystem-bundle">Content of an OCI Compliant Filesystem Bundle</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#creating-oci-compliant-container-instances">Creating OCI Compliant Container Instances</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#unmounting-oci-filesystem-bundles">Unmounting OCI Filesystem Bundles</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="mpi.html">Apptainer and MPI applications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gpu.html">GPU and other Device Support</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix.html">Appendix</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Command Line Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">Licenses</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Apptainer User Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">OCI Runtime Support</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/apptainer/apptainer-userdocs/blob/main/oci_runtime.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <span class="target" id="oci-runtime"></span><section id="oci-runtime-support">
+<h1>OCI Runtime Support<a class="headerlink" href="#oci-runtime-support" title="Link to this heading"></a></h1>
+<section id="overview">
+<span id="sec-oci-runtime-overview"></span><h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>OCI is an acronym for the <a class="reference external" href="https://www.opencontainers.org/">Open Containers Initiative</a> - an independent organization whose
+mandate is to develop open standards relating to containerization. To
+date, standardization efforts have focused on container formats and
+runtimes.
+It is Apptainer’s compliance with the OCI
+Runtime Specification that is of concern here, not container formats.</p>
+<p>Briefly, compliance with respect to the OCI Runtime Specification is
+addressed in Apptainer through the introduction of the <code class="docutils literal notranslate"><span class="pre">oci</span></code>
+command group.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>All commands in the <code class="docutils literal notranslate"><span class="pre">oci</span></code> command group require <code class="docutils literal notranslate"><span class="pre">root</span></code> privileges.
+For that reason these commands have not been very useful and should
+be considered deprecated.</p>
+</div>
+<section id="authentication-with-oci-registries">
+<h3>Authentication with OCI registries<a class="headerlink" href="#authentication-with-oci-registries" title="Link to this heading"></a></h3>
+<p>By default, the <code class="docutils literal notranslate"><span class="pre">run</span> <span class="pre">/</span> <span class="pre">shell</span> <span class="pre">/</span> <span class="pre">exec</span></code> and <code class="docutils literal notranslate"><span class="pre">pull</span></code> commands will attempt to use
+the login credentials found in the user’s
+<code class="docutils literal notranslate"><span class="pre">$HOME/.docker/docker-config.json</span></code> file to authenticate with the OCI
+registry in use (e.g. DockerHub). This file is created and populated by the
+<a class="reference internal" href="registry.html#registry"><span class="std std-ref">registry login</span></a> command.</p>
+<p>If this file does not exist, or exists but does not contain credentials for the
+registry in question, anonymous authentication will be used instead.</p>
+<p>However, the <code class="docutils literal notranslate"><span class="pre">run</span> <span class="pre">/</span> <span class="pre">shell</span> <span class="pre">/</span> <span class="pre">exec</span></code> and <code class="docutils literal notranslate"><span class="pre">pull</span></code> commands can also use
+credentials stored in a different file of the user’s choosing, by specifying the
+<code class="docutils literal notranslate"><span class="pre">--authfile</span> <span class="pre">&lt;path&gt;</span></code> flag. See the <a class="reference internal" href="registry.html#sec-authfile"><span class="std std-ref">documentation of the –authfile flag</span></a> for details on how to create and use custom credential files.</p>
+</section>
+</section>
+<section id="mounted-oci-filesystem-bundles">
+<h2>Mounted OCI Filesystem Bundles<a class="headerlink" href="#mounted-oci-filesystem-bundles" title="Link to this heading"></a></h2>
+<section id="mounting-an-oci-filesystem-bundle">
+<h3>Mounting an OCI Filesystem Bundle<a class="headerlink" href="#mounting-an-oci-filesystem-bundle" title="Link to this heading"></a></h3>
+<p><a class="reference external" href="https://busybox.net/about.html">BusyBox</a> is used here for the purpose
+of illustration.</p>
+<p>Suppose the Singularity Image Format (SIF) file <code class="docutils literal notranslate"><span class="pre">busybox_latest.sif</span></code>
+exists locally. (Recall:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>apptainer<span class="w"> </span>pull<span class="w"> </span>docker://busybox
+<span class="go">INFO:    Starting build...</span>
+<span class="go">Getting image source signatures</span>
+<span class="go">Copying blob sha256:fc1a6b909f82ce4b72204198d49de3aaf757b3ab2bb823cb6e47c416b97c5985</span>
+<span class="go"> 738.13 KiB / 738.13 KiB [==================================================] 0s</span>
+<span class="go">Copying config sha256:5fffaf1f2c1830a6a8cf90eb27c7a1a8476b8c49b4b6261a20d6257d031ce4f3</span>
+<span class="go"> 575 B / 575 B [============================================================] 0s</span>
+<span class="go">Writing manifest to image destination</span>
+<span class="go">Storing signatures</span>
+<span class="go">INFO:    Creating SIF file...</span>
+<span class="go">[=====================================================================]</span>
+<span class="go">100 % 0s</span>
+<span class="go">INFO:    Build complete: busybox_latest.sif</span>
+</pre></div>
+</div>
+<p>This is one way to bootstrap creation of this image in SIF that
+<em>retains</em> a local copy - i.e., a local copy of the SIF file <em>and</em> a
+cached copy of the OCI blobs. Additional approaches and details can be
+found in the section <a class="reference internal" href="docker_and_oci.html#docker-and-oci"><span class="std std-ref">Support for Docker and OCI</span></a>).</p>
+<p>For the purpose of bootstrapping the creation of an OCI compliant
+container, this SIF file can be mounted as follows:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apptainer<span class="w"> </span>oci<span class="w"> </span>mount<span class="w"> </span>./busybox_latest.sif<span class="w"> </span>/var/tmp/busybox
+</pre></div>
+</div>
+<p>By issuing the <code class="docutils literal notranslate"><span class="pre">mount</span></code> command, the root filesystem encapsulated in
+the SIF file <code class="docutils literal notranslate"><span class="pre">busybox_latest.sif</span></code> is mounted on <code class="docutils literal notranslate"><span class="pre">/var/tmp/busybox</span></code>
+as an <code class="docutils literal notranslate"><span class="pre">overlay</span></code> file system,</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>df<span class="w"> </span>-k
+<span class="go">Filesystem                   1K-blocks    Used Available Use% Mounted on</span>
+<span class="go">udev                            475192       0    475192   0% /dev</span>
+<span class="go">tmpfs                           100916    1604     99312   2% /run</span>
+<span class="go">/dev/mapper/vagrant--vg-root  19519312 2620740  15883996  15% /</span>
+<span class="go">tmpfs                           504560       0    504560   0% /dev/shm</span>
+<span class="go">tmpfs                             5120       0      5120   0% /run/lock</span>
+<span class="go">tmpfs                           504560       0    504560   0% /sys/fs/cgroup</span>
+<span class="go">tmpfs                           100912       0    100912   0% /run/user/900</span>
+<span class="go">overlay                       19519312 2620740  15883996  15% /var/tmp/busybox/rootfs</span>
+</pre></div>
+</div>
+<p>with permissions as follows:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>ls<span class="w"> </span>-ld<span class="w"> </span>/var/tmp/busybox
+<span class="go">drwx------ 4 root root 4096 Apr  4 14:30 /var/tmp/busybox</span>
+</pre></div>
+</div>
+</section>
+<section id="content-of-an-oci-compliant-filesystem-bundle">
+<h3>Content of an OCI Compliant Filesystem Bundle<a class="headerlink" href="#content-of-an-oci-compliant-filesystem-bundle" title="Link to this heading"></a></h3>
+<p>The <em>expected</em> contents of the mounted filesystem are as follows:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>ls<span class="w"> </span>-la<span class="w"> </span>/var/tmp/busybox
+<span class="go">total 28</span>
+<span class="go">drwx------ 4 root root 4096 Apr  4 14:30 .</span>
+<span class="go">drwxrwxrwt 4 root root 4096 Apr  4 14:30 ..</span>
+<span class="go">-rw-rw-rw- 1 root root 9879 Apr  4 14:30 config.json</span>
+<span class="go">drwx------ 4 root root 4096 Apr  4 14:30 overlay</span>
+<span class="go">drwx------ 1 root root 4096 Apr  4 14:30 rootfs</span>
+</pre></div>
+</div>
+<p>From the perspective of the <a class="reference external" href="https://github.com/opencontainers/runtime-spec/blob/master/bundle.md">OCI runtime specification</a>,
+this content is expected because it prescribes a</p>
+<blockquote>
+<div><p>“… a format for encoding a container as a <strong>filesystem bundle</strong> - a
+set of files organized in a certain way, and containing all the
+necessary data and metadata for any compliant runtime to perform all
+standard operations against it.”</p>
+</div></blockquote>
+<p>Critical to compliance with the specification is the presence of the
+following <em>mandatory</em> artifacts residing locally in a single directory:</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">config.json</span></code> file - a file of configuration data that must
+reside in the root of the bundle directory under this name</p></li>
+<li><p>The container’s root filesystem - a referenced directory</p></li>
+</ol>
+</div></blockquote>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Because the directory itself, i.e., <code class="docutils literal notranslate"><span class="pre">/var/tmp/busybox</span></code> is <em>not</em>
+part of the bundle, the mount point can be chosen arbitrarily.</p>
+</div>
+<p>The <a class="reference external" href="https://github.com/stedolan/jq">filtered</a> <code class="docutils literal notranslate"><span class="pre">config.json</span></code> file
+corresponding to the OCI mounted <code class="docutils literal notranslate"><span class="pre">busybox_latest.sif</span></code> container can be
+detailed as follows via <code class="docutils literal notranslate"><span class="pre">$</span> <span class="pre">sudo</span> <span class="pre">cat</span> <span class="pre">/var/tmp/busybox/config.json</span> <span class="pre">|</span>
+<span class="pre">jq</span></code>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+  <span class="nt">"ociVersion"</span><span class="p">:</span> <span class="s2">"1.0.1-dev"</span><span class="p">,</span>
+  <span class="nt">"process"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="nt">"user"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="nt">"uid"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+      <span class="nt">"gid"</span><span class="p">:</span> <span class="mi">0</span>
+    <span class="p">},</span>
+    <span class="nt">"args"</span><span class="p">:</span> <span class="p">[</span>
+      <span class="s2">"/.singularity.d/actions/run"</span>
+    <span class="p">],</span>
+    <span class="nt">"env"</span><span class="p">:</span> <span class="p">[</span>
+      <span class="s2">"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"</span><span class="p">,</span>
+      <span class="s2">"TERM=xterm"</span>
+    <span class="p">],</span>
+    <span class="nt">"cwd"</span><span class="p">:</span> <span class="s2">"/"</span><span class="p">,</span>
+    <span class="nt">"capabilities"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="nt">"bounding"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"CAP_CHOWN"</span><span class="p">,</span>
+        <span class="s2">"CAP_DAC_OVERRIDE"</span><span class="p">,</span>
+        <span class="s2">"CAP_FSETID"</span><span class="p">,</span>
+        <span class="s2">"CAP_FOWNER"</span><span class="p">,</span>
+        <span class="s2">"CAP_MKNOD"</span><span class="p">,</span>
+        <span class="s2">"CAP_NET_RAW"</span><span class="p">,</span>
+        <span class="s2">"CAP_SETGID"</span><span class="p">,</span>
+        <span class="s2">"CAP_SETUID"</span><span class="p">,</span>
+        <span class="s2">"CAP_SETFCAP"</span><span class="p">,</span>
+        <span class="s2">"CAP_SETPCAP"</span><span class="p">,</span>
+        <span class="s2">"CAP_NET_BIND_SERVICE"</span><span class="p">,</span>
+        <span class="s2">"CAP_SYS_CHROOT"</span><span class="p">,</span>
+        <span class="s2">"CAP_KILL"</span><span class="p">,</span>
+        <span class="s2">"CAP_AUDIT_WRITE"</span>
+      <span class="p">],</span>
+      <span class="nt">"effective"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"CAP_CHOWN"</span><span class="p">,</span>
+        <span class="s2">"CAP_DAC_OVERRIDE"</span><span class="p">,</span>
+        <span class="s2">"CAP_FSETID"</span><span class="p">,</span>
+        <span class="s2">"CAP_FOWNER"</span><span class="p">,</span>
+        <span class="s2">"CAP_MKNOD"</span><span class="p">,</span>
+        <span class="s2">"CAP_NET_RAW"</span><span class="p">,</span>
+        <span class="s2">"CAP_SETGID"</span><span class="p">,</span>
+        <span class="s2">"CAP_SETUID"</span><span class="p">,</span>
+        <span class="s2">"CAP_SETFCAP"</span><span class="p">,</span>
+        <span class="s2">"CAP_SETPCAP"</span><span class="p">,</span>
+        <span class="s2">"CAP_NET_BIND_SERVICE"</span><span class="p">,</span>
+        <span class="s2">"CAP_SYS_CHROOT"</span><span class="p">,</span>
+        <span class="s2">"CAP_KILL"</span><span class="p">,</span>
+        <span class="s2">"CAP_AUDIT_WRITE"</span>
+      <span class="p">],</span>
+      <span class="nt">"inheritable"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"CAP_CHOWN"</span><span class="p">,</span>
+        <span class="s2">"CAP_DAC_OVERRIDE"</span><span class="p">,</span>
+        <span class="s2">"CAP_FSETID"</span><span class="p">,</span>
+        <span class="s2">"CAP_FOWNER"</span><span class="p">,</span>
+        <span class="s2">"CAP_MKNOD"</span><span class="p">,</span>
+        <span class="s2">"CAP_NET_RAW"</span><span class="p">,</span>
+        <span class="s2">"CAP_SETGID"</span><span class="p">,</span>
+        <span class="s2">"CAP_SETUID"</span><span class="p">,</span>
+        <span class="s2">"CAP_SETFCAP"</span><span class="p">,</span>
+        <span class="s2">"CAP_SETPCAP"</span><span class="p">,</span>
+        <span class="s2">"CAP_NET_BIND_SERVICE"</span><span class="p">,</span>
+        <span class="s2">"CAP_SYS_CHROOT"</span><span class="p">,</span>
+        <span class="s2">"CAP_KILL"</span><span class="p">,</span>
+        <span class="s2">"CAP_AUDIT_WRITE"</span>
+      <span class="p">],</span>
+      <span class="nt">"permitted"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"CAP_CHOWN"</span><span class="p">,</span>
+        <span class="s2">"CAP_DAC_OVERRIDE"</span><span class="p">,</span>
+        <span class="s2">"CAP_FSETID"</span><span class="p">,</span>
+        <span class="s2">"CAP_FOWNER"</span><span class="p">,</span>
+        <span class="s2">"CAP_MKNOD"</span><span class="p">,</span>
+        <span class="s2">"CAP_NET_RAW"</span><span class="p">,</span>
+        <span class="s2">"CAP_SETGID"</span><span class="p">,</span>
+        <span class="s2">"CAP_SETUID"</span><span class="p">,</span>
+        <span class="s2">"CAP_SETFCAP"</span><span class="p">,</span>
+        <span class="s2">"CAP_SETPCAP"</span><span class="p">,</span>
+        <span class="s2">"CAP_NET_BIND_SERVICE"</span><span class="p">,</span>
+        <span class="s2">"CAP_SYS_CHROOT"</span><span class="p">,</span>
+        <span class="s2">"CAP_KILL"</span><span class="p">,</span>
+        <span class="s2">"CAP_AUDIT_WRITE"</span>
+      <span class="p">],</span>
+      <span class="nt">"ambient"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"CAP_CHOWN"</span><span class="p">,</span>
+        <span class="s2">"CAP_DAC_OVERRIDE"</span><span class="p">,</span>
+        <span class="s2">"CAP_FSETID"</span><span class="p">,</span>
+        <span class="s2">"CAP_FOWNER"</span><span class="p">,</span>
+        <span class="s2">"CAP_MKNOD"</span><span class="p">,</span>
+        <span class="s2">"CAP_NET_RAW"</span><span class="p">,</span>
+        <span class="s2">"CAP_SETGID"</span><span class="p">,</span>
+        <span class="s2">"CAP_SETUID"</span><span class="p">,</span>
+        <span class="s2">"CAP_SETFCAP"</span><span class="p">,</span>
+        <span class="s2">"CAP_SETPCAP"</span><span class="p">,</span>
+        <span class="s2">"CAP_NET_BIND_SERVICE"</span><span class="p">,</span>
+        <span class="s2">"CAP_SYS_CHROOT"</span><span class="p">,</span>
+        <span class="s2">"CAP_KILL"</span><span class="p">,</span>
+        <span class="s2">"CAP_AUDIT_WRITE"</span>
+      <span class="p">]</span>
+    <span class="p">},</span>
+    <span class="nt">"rlimits"</span><span class="p">:</span> <span class="p">[</span>
+      <span class="p">{</span>
+        <span class="nt">"type"</span><span class="p">:</span> <span class="s2">"RLIMIT_NOFILE"</span><span class="p">,</span>
+        <span class="nt">"hard"</span><span class="p">:</span> <span class="mi">1024</span><span class="p">,</span>
+        <span class="nt">"soft"</span><span class="p">:</span> <span class="mi">1024</span>
+      <span class="p">}</span>
+    <span class="p">]</span>
+  <span class="p">},</span>
+  <span class="nt">"root"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="nt">"path"</span><span class="p">:</span> <span class="s2">"/var/tmp/busybox/rootfs"</span>
+  <span class="p">},</span>
+  <span class="nt">"hostname"</span><span class="p">:</span> <span class="s2">"mrsdalloway"</span><span class="p">,</span>
+  <span class="nt">"mounts"</span><span class="p">:</span> <span class="p">[</span>
+    <span class="p">{</span>
+      <span class="nt">"destination"</span><span class="p">:</span> <span class="s2">"/proc"</span><span class="p">,</span>
+      <span class="nt">"type"</span><span class="p">:</span> <span class="s2">"proc"</span><span class="p">,</span>
+      <span class="nt">"source"</span><span class="p">:</span> <span class="s2">"proc"</span>
+    <span class="p">},</span>
+    <span class="p">{</span>
+      <span class="nt">"destination"</span><span class="p">:</span> <span class="s2">"/dev"</span><span class="p">,</span>
+      <span class="nt">"type"</span><span class="p">:</span> <span class="s2">"tmpfs"</span><span class="p">,</span>
+      <span class="nt">"source"</span><span class="p">:</span> <span class="s2">"tmpfs"</span><span class="p">,</span>
+      <span class="nt">"options"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"nosuid"</span><span class="p">,</span>
+        <span class="s2">"strictatime"</span><span class="p">,</span>
+        <span class="s2">"mode=755"</span><span class="p">,</span>
+        <span class="s2">"size=65536k"</span>
+      <span class="p">]</span>
+    <span class="p">},</span>
+    <span class="p">{</span>
+      <span class="nt">"destination"</span><span class="p">:</span> <span class="s2">"/dev/pts"</span><span class="p">,</span>
+      <span class="nt">"type"</span><span class="p">:</span> <span class="s2">"devpts"</span><span class="p">,</span>
+      <span class="nt">"source"</span><span class="p">:</span> <span class="s2">"devpts"</span><span class="p">,</span>
+      <span class="nt">"options"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"nosuid"</span><span class="p">,</span>
+        <span class="s2">"noexec"</span><span class="p">,</span>
+        <span class="s2">"newinstance"</span><span class="p">,</span>
+        <span class="s2">"ptmxmode=0666"</span><span class="p">,</span>
+        <span class="s2">"mode=0620"</span><span class="p">,</span>
+        <span class="s2">"gid=5"</span>
+      <span class="p">]</span>
+    <span class="p">},</span>
+    <span class="p">{</span>
+      <span class="nt">"destination"</span><span class="p">:</span> <span class="s2">"/dev/shm"</span><span class="p">,</span>
+      <span class="nt">"type"</span><span class="p">:</span> <span class="s2">"tmpfs"</span><span class="p">,</span>
+      <span class="nt">"source"</span><span class="p">:</span> <span class="s2">"shm"</span><span class="p">,</span>
+      <span class="nt">"options"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"nosuid"</span><span class="p">,</span>
+        <span class="s2">"noexec"</span><span class="p">,</span>
+        <span class="s2">"nodev"</span><span class="p">,</span>
+        <span class="s2">"mode=1777"</span><span class="p">,</span>
+        <span class="s2">"size=65536k"</span>
+      <span class="p">]</span>
+    <span class="p">},</span>
+    <span class="p">{</span>
+      <span class="nt">"destination"</span><span class="p">:</span> <span class="s2">"/dev/mqueue"</span><span class="p">,</span>
+      <span class="nt">"type"</span><span class="p">:</span> <span class="s2">"mqueue"</span><span class="p">,</span>
+      <span class="nt">"source"</span><span class="p">:</span> <span class="s2">"mqueue"</span><span class="p">,</span>
+      <span class="nt">"options"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"nosuid"</span><span class="p">,</span>
+        <span class="s2">"noexec"</span><span class="p">,</span>
+        <span class="s2">"nodev"</span>
+      <span class="p">]</span>
+    <span class="p">},</span>
+    <span class="p">{</span>
+      <span class="nt">"destination"</span><span class="p">:</span> <span class="s2">"/sys"</span><span class="p">,</span>
+      <span class="nt">"type"</span><span class="p">:</span> <span class="s2">"sysfs"</span><span class="p">,</span>
+      <span class="nt">"source"</span><span class="p">:</span> <span class="s2">"sysfs"</span><span class="p">,</span>
+      <span class="nt">"options"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"nosuid"</span><span class="p">,</span>
+        <span class="s2">"noexec"</span><span class="p">,</span>
+        <span class="s2">"nodev"</span><span class="p">,</span>
+        <span class="s2">"ro"</span>
+      <span class="p">]</span>
+    <span class="p">}</span>
+  <span class="p">],</span>
+  <span class="nt">"linux"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="nt">"resources"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="nt">"devices"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span>
+          <span class="nt">"allow"</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+          <span class="nt">"access"</span><span class="p">:</span> <span class="s2">"rwm"</span>
+        <span class="p">}</span>
+      <span class="p">]</span>
+    <span class="p">},</span>
+    <span class="nt">"namespaces"</span><span class="p">:</span> <span class="p">[</span>
+      <span class="p">{</span>
+        <span class="nt">"type"</span><span class="p">:</span> <span class="s2">"pid"</span>
+      <span class="p">},</span>
+      <span class="p">{</span>
+        <span class="nt">"type"</span><span class="p">:</span> <span class="s2">"network"</span>
+      <span class="p">},</span>
+      <span class="p">{</span>
+        <span class="nt">"type"</span><span class="p">:</span> <span class="s2">"ipc"</span>
+      <span class="p">},</span>
+      <span class="p">{</span>
+        <span class="nt">"type"</span><span class="p">:</span> <span class="s2">"uts"</span>
+      <span class="p">},</span>
+      <span class="p">{</span>
+        <span class="nt">"type"</span><span class="p">:</span> <span class="s2">"mount"</span>
+      <span class="p">}</span>
+    <span class="p">],</span>
+    <span class="nt">"seccomp"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="nt">"defaultAction"</span><span class="p">:</span> <span class="s2">"SCMP_ACT_ERRNO"</span><span class="p">,</span>
+      <span class="nt">"architectures"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"SCMP_ARCH_X86_64"</span><span class="p">,</span>
+        <span class="s2">"SCMP_ARCH_X86"</span><span class="p">,</span>
+        <span class="s2">"SCMP_ARCH_X32"</span>
+      <span class="p">],</span>
+      <span class="nt">"syscalls"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span>
+          <span class="nt">"names"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">"accept"</span><span class="p">,</span>
+            <span class="s2">"accept4"</span><span class="p">,</span>
+            <span class="s2">"access"</span><span class="p">,</span>
+            <span class="s2">"alarm"</span><span class="p">,</span>
+            <span class="s2">"bind"</span><span class="p">,</span>
+            <span class="s2">"brk"</span><span class="p">,</span>
+            <span class="s2">"capget"</span><span class="p">,</span>
+            <span class="s2">"capset"</span><span class="p">,</span>
+            <span class="s2">"chdir"</span><span class="p">,</span>
+            <span class="s2">"chmod"</span><span class="p">,</span>
+            <span class="s2">"chown"</span><span class="p">,</span>
+            <span class="s2">"chown32"</span><span class="p">,</span>
+            <span class="s2">"clock_getres"</span><span class="p">,</span>
+            <span class="s2">"clock_gettime"</span><span class="p">,</span>
+            <span class="s2">"clock_nanosleep"</span><span class="p">,</span>
+            <span class="s2">"close"</span><span class="p">,</span>
+            <span class="s2">"connect"</span><span class="p">,</span>
+            <span class="s2">"copy_file_range"</span><span class="p">,</span>
+            <span class="s2">"creat"</span><span class="p">,</span>
+            <span class="s2">"dup"</span><span class="p">,</span>
+            <span class="s2">"dup2"</span><span class="p">,</span>
+            <span class="s2">"dup3"</span><span class="p">,</span>
+            <span class="s2">"epoll_create"</span><span class="p">,</span>
+            <span class="s2">"epoll_create1"</span><span class="p">,</span>
+            <span class="s2">"epoll_ctl"</span><span class="p">,</span>
+            <span class="s2">"epoll_ctl_old"</span><span class="p">,</span>
+            <span class="s2">"epoll_pwait"</span><span class="p">,</span>
+            <span class="s2">"epoll_wait"</span><span class="p">,</span>
+            <span class="s2">"epoll_wait_old"</span><span class="p">,</span>
+            <span class="s2">"eventfd"</span><span class="p">,</span>
+            <span class="s2">"eventfd2"</span><span class="p">,</span>
+            <span class="s2">"execve"</span><span class="p">,</span>
+            <span class="s2">"execveat"</span><span class="p">,</span>
+            <span class="s2">"exit"</span><span class="p">,</span>
+            <span class="s2">"exit_group"</span><span class="p">,</span>
+            <span class="s2">"faccessat"</span><span class="p">,</span>
+            <span class="s2">"fadvise64"</span><span class="p">,</span>
+            <span class="s2">"fadvise64_64"</span><span class="p">,</span>
+            <span class="s2">"fallocate"</span><span class="p">,</span>
+            <span class="s2">"fanotify_mark"</span><span class="p">,</span>
+            <span class="s2">"fchdir"</span><span class="p">,</span>
+            <span class="s2">"fchmod"</span><span class="p">,</span>
+            <span class="s2">"fchmodat"</span><span class="p">,</span>
+            <span class="s2">"fchown"</span><span class="p">,</span>
+            <span class="s2">"fchown32"</span><span class="p">,</span>
+            <span class="s2">"fchownat"</span><span class="p">,</span>
+            <span class="s2">"fcntl"</span><span class="p">,</span>
+            <span class="s2">"fcntl64"</span><span class="p">,</span>
+            <span class="s2">"fdatasync"</span><span class="p">,</span>
+            <span class="s2">"fgetxattr"</span><span class="p">,</span>
+            <span class="s2">"flistxattr"</span><span class="p">,</span>
+            <span class="s2">"flock"</span><span class="p">,</span>
+            <span class="s2">"fork"</span><span class="p">,</span>
+            <span class="s2">"fremovexattr"</span><span class="p">,</span>
+            <span class="s2">"fsetxattr"</span><span class="p">,</span>
+            <span class="s2">"fstat"</span><span class="p">,</span>
+            <span class="s2">"fstat64"</span><span class="p">,</span>
+            <span class="s2">"fstatat64"</span><span class="p">,</span>
+            <span class="s2">"fstatfs"</span><span class="p">,</span>
+            <span class="s2">"fstatfs64"</span><span class="p">,</span>
+            <span class="s2">"fsync"</span><span class="p">,</span>
+            <span class="s2">"ftruncate"</span><span class="p">,</span>
+            <span class="s2">"ftruncate64"</span><span class="p">,</span>
+            <span class="s2">"futex"</span><span class="p">,</span>
+            <span class="s2">"futimesat"</span><span class="p">,</span>
+            <span class="s2">"getcpu"</span><span class="p">,</span>
+            <span class="s2">"getcwd"</span><span class="p">,</span>
+            <span class="s2">"getdents"</span><span class="p">,</span>
+            <span class="s2">"getdents64"</span><span class="p">,</span>
+            <span class="s2">"getegid"</span><span class="p">,</span>
+            <span class="s2">"getegid32"</span><span class="p">,</span>
+            <span class="s2">"geteuid"</span><span class="p">,</span>
+            <span class="s2">"geteuid32"</span><span class="p">,</span>
+            <span class="s2">"getgid"</span><span class="p">,</span>
+            <span class="s2">"getgid32"</span><span class="p">,</span>
+            <span class="s2">"getgroups"</span><span class="p">,</span>
+            <span class="s2">"getgroups32"</span><span class="p">,</span>
+            <span class="s2">"getitimer"</span><span class="p">,</span>
+            <span class="s2">"getpeername"</span><span class="p">,</span>
+            <span class="s2">"getpgid"</span><span class="p">,</span>
+            <span class="s2">"getpgrp"</span><span class="p">,</span>
+            <span class="s2">"getpid"</span><span class="p">,</span>
+            <span class="s2">"getppid"</span><span class="p">,</span>
+            <span class="s2">"getpriority"</span><span class="p">,</span>
+            <span class="s2">"getrandom"</span><span class="p">,</span>
+            <span class="s2">"getresgid"</span><span class="p">,</span>
+            <span class="s2">"getresgid32"</span><span class="p">,</span>
+            <span class="s2">"getresuid"</span><span class="p">,</span>
+            <span class="s2">"getresuid32"</span><span class="p">,</span>
+            <span class="s2">"getrlimit"</span><span class="p">,</span>
+            <span class="s2">"get_robust_list"</span><span class="p">,</span>
+            <span class="s2">"getrusage"</span><span class="p">,</span>
+            <span class="s2">"getsid"</span><span class="p">,</span>
+            <span class="s2">"getsockname"</span><span class="p">,</span>
+            <span class="s2">"getsockopt"</span><span class="p">,</span>
+            <span class="s2">"get_thread_area"</span><span class="p">,</span>
+            <span class="s2">"gettid"</span><span class="p">,</span>
+            <span class="s2">"gettimeofday"</span><span class="p">,</span>
+            <span class="s2">"getuid"</span><span class="p">,</span>
+            <span class="s2">"getuid32"</span><span class="p">,</span>
+            <span class="s2">"getxattr"</span><span class="p">,</span>
+            <span class="s2">"inotify_add_watch"</span><span class="p">,</span>
+            <span class="s2">"inotify_init"</span><span class="p">,</span>
+            <span class="s2">"inotify_init1"</span><span class="p">,</span>
+            <span class="s2">"inotify_rm_watch"</span><span class="p">,</span>
+            <span class="s2">"io_cancel"</span><span class="p">,</span>
+            <span class="s2">"ioctl"</span><span class="p">,</span>
+            <span class="s2">"io_destroy"</span><span class="p">,</span>
+            <span class="s2">"io_getevents"</span><span class="p">,</span>
+            <span class="s2">"ioprio_get"</span><span class="p">,</span>
+            <span class="s2">"ioprio_set"</span><span class="p">,</span>
+            <span class="s2">"io_setup"</span><span class="p">,</span>
+            <span class="s2">"io_submit"</span><span class="p">,</span>
+            <span class="s2">"ipc"</span><span class="p">,</span>
+            <span class="s2">"kill"</span><span class="p">,</span>
+            <span class="s2">"lchown"</span><span class="p">,</span>
+            <span class="s2">"lchown32"</span><span class="p">,</span>
+            <span class="s2">"lgetxattr"</span><span class="p">,</span>
+            <span class="s2">"link"</span><span class="p">,</span>
+            <span class="s2">"linkat"</span><span class="p">,</span>
+            <span class="s2">"listen"</span><span class="p">,</span>
+            <span class="s2">"listxattr"</span><span class="p">,</span>
+            <span class="s2">"llistxattr"</span><span class="p">,</span>
+            <span class="s2">"_llseek"</span><span class="p">,</span>
+            <span class="s2">"lremovexattr"</span><span class="p">,</span>
+            <span class="s2">"lseek"</span><span class="p">,</span>
+            <span class="s2">"lsetxattr"</span><span class="p">,</span>
+            <span class="s2">"lstat"</span><span class="p">,</span>
+            <span class="s2">"lstat64"</span><span class="p">,</span>
+            <span class="s2">"madvise"</span><span class="p">,</span>
+            <span class="s2">"memfd_create"</span><span class="p">,</span>
+            <span class="s2">"mincore"</span><span class="p">,</span>
+            <span class="s2">"mkdir"</span><span class="p">,</span>
+            <span class="s2">"mkdirat"</span><span class="p">,</span>
+            <span class="s2">"mknod"</span><span class="p">,</span>
+            <span class="s2">"mknodat"</span><span class="p">,</span>
+            <span class="s2">"mlock"</span><span class="p">,</span>
+            <span class="s2">"mlock2"</span><span class="p">,</span>
+            <span class="s2">"mlockall"</span><span class="p">,</span>
+            <span class="s2">"mmap"</span><span class="p">,</span>
+            <span class="s2">"mmap2"</span><span class="p">,</span>
+            <span class="s2">"mprotect"</span><span class="p">,</span>
+            <span class="s2">"mq_getsetattr"</span><span class="p">,</span>
+            <span class="s2">"mq_notify"</span><span class="p">,</span>
+            <span class="s2">"mq_open"</span><span class="p">,</span>
+            <span class="s2">"mq_timedreceive"</span><span class="p">,</span>
+            <span class="s2">"mq_timedsend"</span><span class="p">,</span>
+            <span class="s2">"mq_unlink"</span><span class="p">,</span>
+            <span class="s2">"mremap"</span><span class="p">,</span>
+            <span class="s2">"msgctl"</span><span class="p">,</span>
+            <span class="s2">"msgget"</span><span class="p">,</span>
+            <span class="s2">"msgrcv"</span><span class="p">,</span>
+            <span class="s2">"msgsnd"</span><span class="p">,</span>
+            <span class="s2">"msync"</span><span class="p">,</span>
+            <span class="s2">"munlock"</span><span class="p">,</span>
+            <span class="s2">"munlockall"</span><span class="p">,</span>
+            <span class="s2">"munmap"</span><span class="p">,</span>
+            <span class="s2">"nanosleep"</span><span class="p">,</span>
+            <span class="s2">"newfstatat"</span><span class="p">,</span>
+            <span class="s2">"_newselect"</span><span class="p">,</span>
+            <span class="s2">"open"</span><span class="p">,</span>
+            <span class="s2">"openat"</span><span class="p">,</span>
+            <span class="s2">"pause"</span><span class="p">,</span>
+            <span class="s2">"pipe"</span><span class="p">,</span>
+            <span class="s2">"pipe2"</span><span class="p">,</span>
+            <span class="s2">"poll"</span><span class="p">,</span>
+            <span class="s2">"ppoll"</span><span class="p">,</span>
+            <span class="s2">"prctl"</span><span class="p">,</span>
+            <span class="s2">"pread64"</span><span class="p">,</span>
+            <span class="s2">"preadv"</span><span class="p">,</span>
+            <span class="s2">"prlimit64"</span><span class="p">,</span>
+            <span class="s2">"pselect6"</span><span class="p">,</span>
+            <span class="s2">"pwrite64"</span><span class="p">,</span>
+            <span class="s2">"pwritev"</span><span class="p">,</span>
+            <span class="s2">"read"</span><span class="p">,</span>
+            <span class="s2">"readahead"</span><span class="p">,</span>
+            <span class="s2">"readlink"</span><span class="p">,</span>
+            <span class="s2">"readlinkat"</span><span class="p">,</span>
+            <span class="s2">"readv"</span><span class="p">,</span>
+            <span class="s2">"recv"</span><span class="p">,</span>
+            <span class="s2">"recvfrom"</span><span class="p">,</span>
+            <span class="s2">"recvmmsg"</span><span class="p">,</span>
+            <span class="s2">"recvmsg"</span><span class="p">,</span>
+            <span class="s2">"remap_file_pages"</span><span class="p">,</span>
+            <span class="s2">"removexattr"</span><span class="p">,</span>
+            <span class="s2">"rename"</span><span class="p">,</span>
+            <span class="s2">"renameat"</span><span class="p">,</span>
+            <span class="s2">"renameat2"</span><span class="p">,</span>
+            <span class="s2">"restart_syscall"</span><span class="p">,</span>
+            <span class="s2">"rmdir"</span><span class="p">,</span>
+            <span class="s2">"rt_sigaction"</span><span class="p">,</span>
+            <span class="s2">"rt_sigpending"</span><span class="p">,</span>
+            <span class="s2">"rt_sigprocmask"</span><span class="p">,</span>
+            <span class="s2">"rt_sigqueueinfo"</span><span class="p">,</span>
+            <span class="s2">"rt_sigreturn"</span><span class="p">,</span>
+            <span class="s2">"rt_sigsuspend"</span><span class="p">,</span>
+            <span class="s2">"rt_sigtimedwait"</span><span class="p">,</span>
+            <span class="s2">"rt_tgsigqueueinfo"</span><span class="p">,</span>
+            <span class="s2">"sched_getaffinity"</span><span class="p">,</span>
+            <span class="s2">"sched_getattr"</span><span class="p">,</span>
+            <span class="s2">"sched_getparam"</span><span class="p">,</span>
+            <span class="s2">"sched_get_priority_max"</span><span class="p">,</span>
+            <span class="s2">"sched_get_priority_min"</span><span class="p">,</span>
+            <span class="s2">"sched_getscheduler"</span><span class="p">,</span>
+            <span class="s2">"sched_rr_get_interval"</span><span class="p">,</span>
+            <span class="s2">"sched_setaffinity"</span><span class="p">,</span>
+            <span class="s2">"sched_setattr"</span><span class="p">,</span>
+            <span class="s2">"sched_setparam"</span><span class="p">,</span>
+            <span class="s2">"sched_setscheduler"</span><span class="p">,</span>
+            <span class="s2">"sched_yield"</span><span class="p">,</span>
+            <span class="s2">"seccomp"</span><span class="p">,</span>
+            <span class="s2">"select"</span><span class="p">,</span>
+            <span class="s2">"semctl"</span><span class="p">,</span>
+            <span class="s2">"semget"</span><span class="p">,</span>
+            <span class="s2">"semop"</span><span class="p">,</span>
+            <span class="s2">"semtimedop"</span><span class="p">,</span>
+            <span class="s2">"send"</span><span class="p">,</span>
+            <span class="s2">"sendfile"</span><span class="p">,</span>
+            <span class="s2">"sendfile64"</span><span class="p">,</span>
+            <span class="s2">"sendmmsg"</span><span class="p">,</span>
+            <span class="s2">"sendmsg"</span><span class="p">,</span>
+            <span class="s2">"sendto"</span><span class="p">,</span>
+            <span class="s2">"setfsgid"</span><span class="p">,</span>
+            <span class="s2">"setfsgid32"</span><span class="p">,</span>
+            <span class="s2">"setfsuid"</span><span class="p">,</span>
+            <span class="s2">"setfsuid32"</span><span class="p">,</span>
+            <span class="s2">"setgid"</span><span class="p">,</span>
+            <span class="s2">"setgid32"</span><span class="p">,</span>
+            <span class="s2">"setgroups"</span><span class="p">,</span>
+            <span class="s2">"setgroups32"</span><span class="p">,</span>
+            <span class="s2">"setitimer"</span><span class="p">,</span>
+            <span class="s2">"setpgid"</span><span class="p">,</span>
+            <span class="s2">"setpriority"</span><span class="p">,</span>
+            <span class="s2">"setregid"</span><span class="p">,</span>
+            <span class="s2">"setregid32"</span><span class="p">,</span>
+            <span class="s2">"setresgid"</span><span class="p">,</span>
+            <span class="s2">"setresgid32"</span><span class="p">,</span>
+            <span class="s2">"setresuid"</span><span class="p">,</span>
+            <span class="s2">"setresuid32"</span><span class="p">,</span>
+            <span class="s2">"setreuid"</span><span class="p">,</span>
+            <span class="s2">"setreuid32"</span><span class="p">,</span>
+            <span class="s2">"setrlimit"</span><span class="p">,</span>
+            <span class="s2">"set_robust_list"</span><span class="p">,</span>
+            <span class="s2">"setsid"</span><span class="p">,</span>
+            <span class="s2">"setsockopt"</span><span class="p">,</span>
+            <span class="s2">"set_thread_area"</span><span class="p">,</span>
+            <span class="s2">"set_tid_address"</span><span class="p">,</span>
+            <span class="s2">"setuid"</span><span class="p">,</span>
+            <span class="s2">"setuid32"</span><span class="p">,</span>
+            <span class="s2">"setxattr"</span><span class="p">,</span>
+            <span class="s2">"shmat"</span><span class="p">,</span>
+            <span class="s2">"shmctl"</span><span class="p">,</span>
+            <span class="s2">"shmdt"</span><span class="p">,</span>
+            <span class="s2">"shmget"</span><span class="p">,</span>
+            <span class="s2">"shutdown"</span><span class="p">,</span>
+            <span class="s2">"sigaltstack"</span><span class="p">,</span>
+            <span class="s2">"signalfd"</span><span class="p">,</span>
+            <span class="s2">"signalfd4"</span><span class="p">,</span>
+            <span class="s2">"sigreturn"</span><span class="p">,</span>
+            <span class="s2">"socket"</span><span class="p">,</span>
+            <span class="s2">"socketcall"</span><span class="p">,</span>
+            <span class="s2">"socketpair"</span><span class="p">,</span>
+            <span class="s2">"splice"</span><span class="p">,</span>
+            <span class="s2">"stat"</span><span class="p">,</span>
+            <span class="s2">"stat64"</span><span class="p">,</span>
+            <span class="s2">"statfs"</span><span class="p">,</span>
+            <span class="s2">"statfs64"</span><span class="p">,</span>
+            <span class="s2">"symlink"</span><span class="p">,</span>
+            <span class="s2">"symlinkat"</span><span class="p">,</span>
+            <span class="s2">"sync"</span><span class="p">,</span>
+            <span class="s2">"sync_file_range"</span><span class="p">,</span>
+            <span class="s2">"syncfs"</span><span class="p">,</span>
+            <span class="s2">"sysinfo"</span><span class="p">,</span>
+            <span class="s2">"syslog"</span><span class="p">,</span>
+            <span class="s2">"tee"</span><span class="p">,</span>
+            <span class="s2">"tgkill"</span><span class="p">,</span>
+            <span class="s2">"time"</span><span class="p">,</span>
+            <span class="s2">"timer_create"</span><span class="p">,</span>
+            <span class="s2">"timer_delete"</span><span class="p">,</span>
+            <span class="s2">"timerfd_create"</span><span class="p">,</span>
+            <span class="s2">"timerfd_gettime"</span><span class="p">,</span>
+            <span class="s2">"timerfd_settime"</span><span class="p">,</span>
+            <span class="s2">"timer_getoverrun"</span><span class="p">,</span>
+            <span class="s2">"timer_gettime"</span><span class="p">,</span>
+            <span class="s2">"timer_settime"</span><span class="p">,</span>
+            <span class="s2">"times"</span><span class="p">,</span>
+            <span class="s2">"tkill"</span><span class="p">,</span>
+            <span class="s2">"truncate"</span><span class="p">,</span>
+            <span class="s2">"truncate64"</span><span class="p">,</span>
+            <span class="s2">"ugetrlimit"</span><span class="p">,</span>
+            <span class="s2">"umask"</span><span class="p">,</span>
+            <span class="s2">"uname"</span><span class="p">,</span>
+            <span class="s2">"unlink"</span><span class="p">,</span>
+            <span class="s2">"unlinkat"</span><span class="p">,</span>
+            <span class="s2">"utime"</span><span class="p">,</span>
+            <span class="s2">"utimensat"</span><span class="p">,</span>
+            <span class="s2">"utimes"</span><span class="p">,</span>
+            <span class="s2">"vfork"</span><span class="p">,</span>
+            <span class="s2">"vmsplice"</span><span class="p">,</span>
+            <span class="s2">"wait4"</span><span class="p">,</span>
+            <span class="s2">"waitid"</span><span class="p">,</span>
+            <span class="s2">"waitpid"</span><span class="p">,</span>
+            <span class="s2">"write"</span><span class="p">,</span>
+            <span class="s2">"writev"</span>
+          <span class="p">],</span>
+          <span class="nt">"action"</span><span class="p">:</span> <span class="s2">"SCMP_ACT_ALLOW"</span>
+        <span class="p">},</span>
+        <span class="p">{</span>
+          <span class="nt">"names"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">"personality"</span>
+          <span class="p">],</span>
+          <span class="nt">"action"</span><span class="p">:</span> <span class="s2">"SCMP_ACT_ALLOW"</span><span class="p">,</span>
+          <span class="nt">"args"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">{</span>
+              <span class="nt">"index"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+              <span class="nt">"value"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+              <span class="nt">"op"</span><span class="p">:</span> <span class="s2">"SCMP_CMP_EQ"</span>
+            <span class="p">},</span>
+            <span class="p">{</span>
+              <span class="nt">"index"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+              <span class="nt">"value"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span>
+              <span class="nt">"op"</span><span class="p">:</span> <span class="s2">"SCMP_CMP_EQ"</span>
+            <span class="p">},</span>
+            <span class="p">{</span>
+              <span class="nt">"index"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+              <span class="nt">"value"</span><span class="p">:</span> <span class="mi">4294967295</span><span class="p">,</span>
+              <span class="nt">"op"</span><span class="p">:</span> <span class="s2">"SCMP_CMP_EQ"</span>
+            <span class="p">}</span>
+          <span class="p">]</span>
+        <span class="p">},</span>
+        <span class="p">{</span>
+          <span class="nt">"names"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">"chroot"</span>
+          <span class="p">],</span>
+          <span class="nt">"action"</span><span class="p">:</span> <span class="s2">"SCMP_ACT_ALLOW"</span>
+        <span class="p">},</span>
+        <span class="p">{</span>
+          <span class="nt">"names"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">"clone"</span>
+          <span class="p">],</span>
+          <span class="nt">"action"</span><span class="p">:</span> <span class="s2">"SCMP_ACT_ALLOW"</span><span class="p">,</span>
+          <span class="nt">"args"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">{</span>
+              <span class="nt">"index"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+              <span class="nt">"value"</span><span class="p">:</span> <span class="mi">2080505856</span><span class="p">,</span>
+              <span class="nt">"op"</span><span class="p">:</span> <span class="s2">"SCMP_CMP_MASKED_EQ"</span>
+            <span class="p">}</span>
+          <span class="p">]</span>
+        <span class="p">},</span>
+        <span class="p">{</span>
+          <span class="nt">"names"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">"arch_prctl"</span>
+          <span class="p">],</span>
+          <span class="nt">"action"</span><span class="p">:</span> <span class="s2">"SCMP_ACT_ALLOW"</span>
+        <span class="p">},</span>
+        <span class="p">{</span>
+          <span class="nt">"names"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">"modify_ldt"</span>
+          <span class="p">],</span>
+          <span class="nt">"action"</span><span class="p">:</span> <span class="s2">"SCMP_ACT_ALLOW"</span>
+        <span class="p">}</span>
+      <span class="p">]</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Furthermore, and through use of <code class="docutils literal notranslate"><span class="pre">$</span> <span class="pre">sudo</span> <span class="pre">cat</span>
+<span class="pre">/var/tmp/busybox/config.json</span> <span class="pre">|</span> <span class="pre">jq</span> <span class="pre">[.root.path]</span></code>, the property</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>
+        <span class="s2">"/var/tmp/busybox/rootfs"</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<p>identifies <code class="docutils literal notranslate"><span class="pre">/var/tmp/busybox/rootfs</span></code> as the container’s root
+filesystem, as required by the standard; this filesystem has contents:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>ls<span class="w"> </span>/var/tmp/busybox/rootfs
+<span class="go">bin  dev  environment  etc  home  proc  root  apptainer  sys  tmp  usr  var</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">environment</span></code> and <code class="docutils literal notranslate"><span class="pre">apptainer</span></code> above are symbolic links to the
+<code class="docutils literal notranslate"><span class="pre">.singularity.d</span></code> directory.</p>
+</div>
+<p>Beyond <code class="docutils literal notranslate"><span class="pre">root.path</span></code>, the <code class="docutils literal notranslate"><span class="pre">config.json</span></code> file includes a multitude of
+additional properties - for example:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ociVersion</span></code> - a mandatory property that identifies the version
+of the OCI runtime specification that the bundle is compliant with</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">process</span></code> - an optional property that specifies the container
+process. When invoked via Apptainer, sub-properties such as
+<code class="docutils literal notranslate"><span class="pre">args</span></code> are populated by making use of the contents of the
+<code class="docutils literal notranslate"><span class="pre">.singularity.d</span></code> directory, e.g. via <code class="docutils literal notranslate"><span class="pre">$</span> <span class="pre">sudo</span> <span class="pre">cat</span>
+<span class="pre">/var/tmp/busybox/config.json</span> <span class="pre">|</span> <span class="pre">jq</span> <span class="pre">[.process.args]</span></code>:</p></li>
+</ul>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>
+  <span class="p">[</span>
+    <span class="s2">"/.singularity.d/actions/run"</span>
+  <span class="p">]</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">run</span></code> equates to the familiar runscript for this container.
+If image creation is bootstrapped via a Docker or OCI agent, Apptainer
+will make use of <code class="docutils literal notranslate"><span class="pre">ENTRYPOINT</span></code> or <code class="docutils literal notranslate"><span class="pre">CMD</span></code> (from the OCI image) to
+populate <code class="docutils literal notranslate"><span class="pre">args</span></code>.</p>
+</div></blockquote>
+<p>For a comprehensive discussion of all the <code class="docutils literal notranslate"><span class="pre">config.json</span></code> file
+properties, refer to the <a class="reference external" href="https://github.com/opencontainers/runtime-spec/blob/master/config.md">implementation guide</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>SIF is stated to be an extensible format; by encapsulating a
+filesystem bundle that conforms with the OCI runtime specification,
+this extensibility is evident.</p>
+</div>
+</section>
+</section>
+<section id="creating-oci-compliant-container-instances">
+<h2>Creating OCI Compliant Container Instances<a class="headerlink" href="#creating-oci-compliant-container-instances" title="Link to this heading"></a></h2>
+<p>SIF files encapsulate the OCI runtime. By ‘OCI mounting’ a SIF file (see
+above), this encapsulated runtime is revealed; please refer to the note
+below for additional details. Once revealed, the filesystem bundle can
+be used to bootstrap the creation of an OCI compliant container instance
+as follows:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apptainer<span class="w"> </span>oci<span class="w"> </span>create<span class="w"> </span>-b<span class="w"> </span>/var/tmp/busybox<span class="w"> </span>busybox1
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Data for the <code class="docutils literal notranslate"><span class="pre">config.json</span></code> file exists within the SIF file as a
+descriptor for images pulled or built from Docker/OCI registries. For
+images sourced elsewhere, a default <code class="docutils literal notranslate"><span class="pre">config.json</span></code> file is created
+when the <code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">oci</span> <span class="pre">mount</span> <span class="pre">...</span></code> command is issued.</p>
+<p>Upon invocation, <code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">oci</span> <span class="pre">mount</span> <span class="pre">...</span></code> also mounts the root
+filesystem stored in the SIF file on <code class="docutils literal notranslate"><span class="pre">/bundle/rootfs</span></code>, and
+establishes an overlay filesystem on the mount point
+<code class="docutils literal notranslate"><span class="pre">/bundle/overlay</span></code>.</p>
+</div>
+<p>In this example, the filesystem bundle is located in the directory
+<code class="docutils literal notranslate"><span class="pre">/var/tmp/busybox</span></code> - i.e., the mount point identified above with
+respect to ‘OCI mounting’. The <code class="docutils literal notranslate"><span class="pre">config.json</span></code> file, along with the
+<code class="docutils literal notranslate"><span class="pre">rootfs</span></code> and <code class="docutils literal notranslate"><span class="pre">overlay</span></code> filesystems, are all employed in the
+bootstrap process. The instance is named <code class="docutils literal notranslate"><span class="pre">busybox1</span></code> in this example.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The outcome of this creation request is truly a container
+<strong>instance</strong>. Multiple instances of the same container can easily be
+created by simply changing the name of the instance upon subsequent
+invocation requests.</p>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">state</span></code> of the container instance can be determined via <code class="docutils literal notranslate"><span class="pre">$</span> <span class="pre">sudo</span>
+<span class="pre">apptainer</span> <span class="pre">oci</span> <span class="pre">state</span> <span class="pre">busybox1</span></code>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="nt">"ociVersion"</span><span class="p">:</span> <span class="s2">"1.0.1-dev"</span><span class="p">,</span>
+<span class="nt">"id"</span><span class="p">:</span> <span class="s2">"busybox1"</span><span class="p">,</span>
+<span class="nt">"status"</span><span class="p">:</span> <span class="s2">"created"</span><span class="p">,</span>
+<span class="nt">"pid"</span><span class="p">:</span> <span class="mi">6578</span><span class="p">,</span>
+<span class="nt">"bundle"</span><span class="p">:</span> <span class="s2">"/var/tmp/busybox"</span><span class="p">,</span>
+<span class="nt">"createdAt"</span><span class="p">:</span> <span class="mi">1554389921452964253</span><span class="p">,</span>
+<span class="nt">"attachSocket"</span><span class="p">:</span> <span class="s2">"/var/run/apptainer/instances/root/busybox1/attach.sock"</span><span class="p">,</span>
+<span class="nt">"controlSocket"</span><span class="p">:</span> <span class="s2">"/var/run/apptainer/instances/root/busybox1/control.sock"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Container state, as conveyed via these properties, is in compliance with
+the OCI runtime specification as detailed <a class="reference external" href="https://github.com/opencontainers/runtime-spec/blob/master/runtime.md#state">here</a>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">create</span></code> command has a number of options available. Of these,
+real-time logging to a file is likely to be of particular value - e.g.,
+in deployments where auditing requirements exist.</p>
+</section>
+<section id="unmounting-oci-filesystem-bundles">
+<h2>Unmounting OCI Filesystem Bundles<a class="headerlink" href="#unmounting-oci-filesystem-bundles" title="Link to this heading"></a></h2>
+<p>To unmount a mounted OCI filesystem bundle, the following command should
+be issued:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apptainer<span class="w"> </span>oci<span class="w"> </span>umount<span class="w"> </span>/var/tmp/busybox
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The argument provided to <code class="docutils literal notranslate"><span class="pre">oci</span> <span class="pre">umount</span></code> above is the name of the
+bundle path, <code class="docutils literal notranslate"><span class="pre">/var/tmp/busybox</span></code>, as opposed to the mount point for
+the overlay filesystem, <code class="docutils literal notranslate"><span class="pre">/var/tmp/busybox/rootfs</span></code>.</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="docker_and_oci.html" class="btn btn-neutral float-left" title="Support for Docker and OCI Containers" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mpi.html" class="btn btn-neutral float-right" title="Apptainer and MPI applications" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+  
+    <br>
+    &copy; Contributors to the Apptainer project, established as Apptainer a Series of LF Projects LLC
+    <br>
+    &copy; 2017-2022, Sylabs Inc
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
