@@ -6,18 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Installing Apptainer &mdash; Apptainer Admin Guide 1.5 documentation</title>
+  <title>Installing Apptainer &mdash; Apptainer Admin Guide main documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="_static/custom.css" />
-      <link rel="stylesheet" type="text/css" href="_static/css/custom.css" />
 
   
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=aaadad1f"></script>
+      <script src="_static/documentation_options.js?v=a8da1a53"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -94,7 +92,16 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#mac">Mac</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#id2">GPU Support</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2">Lima</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#id4">GPU Support</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#apple-container">Apple container</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#setup">Setup</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#shell-integration-optional">Shell integration (optional)</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -142,7 +149,7 @@
   <section id="installing-apptainer">
 <span id="installation"></span><h1>Installing Apptainer<a class="headerlink" href="#installing-apptainer" title="Link to this heading"></a></h1>
 <p>This section will guide you through the process of installing
-Apptainer 1.5.5 via several different methods. (For
+Apptainer 1.6.0 via several different methods. (For
 instructions on installing earlier versions of Apptainer please see
 <a class="reference external" href="https://apptainer.org/docs/">earlier versions of the docs</a>.)</p>
 <section id="installation-on-linux">
@@ -198,10 +205,18 @@ to be to set with the address (URL) of an IPFS HTTP gateway.
 The <code class="docutils literal notranslate"><span class="pre">ipfs</span></code> client is required, in order to upload images.
 It is possible to use <code class="docutils literal notranslate"><span class="pre">~/.config/buildkit/buildkitd.toml</span></code> or
 <code class="docutils literal notranslate"><span class="pre">/etc/buildkit/buildkitd.toml</span></code> config files, instead of env var.</p></li>
+<li><p><strong>Archive mounts</strong> - Required to mount archive files
+(<code class="docutils literal notranslate"><span class="pre">tar</span></code>, <code class="docutils literal notranslate"><span class="pre">tar.gz</span></code>, etc.) with the <code class="docutils literal notranslate"><span class="pre">archive-src</span></code> option on a
+<code class="docutils literal notranslate"><span class="pre">--bind</span></code> or <code class="docutils literal notranslate"><span class="pre">--mount</span></code> specification. A FUSE-based archiver such
+as <code class="docutils literal notranslate"><span class="pre">ratarmount</span></code>, <code class="docutils literal notranslate"><span class="pre">fuse-archive</span></code>, or <code class="docutils literal notranslate"><span class="pre">archivemount</span></code> must be
+available in the <code class="docutils literal notranslate"><span class="pre">binary</span> <span class="pre">path</span></code> of <code class="docutils literal notranslate"><span class="pre">apptainer.conf</span></code>.
+<code class="docutils literal notranslate"><span class="pre">archivemount-ng</span></code> is bundled with Apptainer; you may prefer
+<code class="docutils literal notranslate"><span class="pre">ratarmount</span></code> for better performance, though it requires Python
+and additional libraries to be installed separately.</p></li>
 </ul>
 <p>Instructions to install without or with setuid privileges are below.
 Please make sure you are familiar with the discussion on
-<a class="reference external" href="https://apptainer.org/docs/user/1.5/security.html#setuid-user-namespaces">Setuid &amp; User Namespaces</a>
+<a class="reference external" href="https://apptainer.org/docs/user/main/security.html#setuid-user-namespaces">Setuid &amp; User Namespaces</a>
 in the Security section of the user guide, and the
 <a class="reference internal" href="user_namespace.html#userns-requirements"><span class="std std-ref">User Namespace Requirements</span></a>
 in this guide.</p>
@@ -219,6 +234,10 @@ point to the directory of the host’s <code class="docutils literal notranslate
 <code class="docutils literal notranslate"><span class="pre">$PATH:</span></code> which is replaced by the user’s PATH.
 I.E., <code class="docutils literal notranslate"><span class="pre">/sbin</span></code> should be before any Nix or Guix
 related path or the user’s PATH.</p>
+<p>On a NixOS or Guix host itself, where the GPU driver libraries are not
+in any <code class="docutils literal notranslate"><span class="pre">ld.so</span></code> cache, set <code class="docutils literal notranslate"><span class="pre">gpu</span> <span class="pre">library</span> <span class="pre">path</span></code> in <code class="docutils literal notranslate"><span class="pre">apptainer.conf</span></code>
+to the directories holding them instead; see
+<a class="reference internal" href="configfiles.html#gpu-options"><span class="std std-ref">GPU Options</span></a>.</p>
 </section>
 <section id="filesystem-support-limitations">
 <h4>Filesystem support / limitations<a class="headerlink" href="#filesystem-support-limitations" title="Link to this heading"></a></h4>
@@ -444,11 +463,11 @@ repositories like this:</p>
 <p>Alternatively, x86_64 RPMs are available on GitHub immediately after each
 Apptainer release and they can be installed directly from there.  For the
 non-setuid installation:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>https://github.com/apptainer/apptainer/releases/download/v1.5.5/apptainer-1.5.5-1.x86_64.rpm
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>https://github.com/apptainer/apptainer/releases/download/v1.6.0/apptainer-1.6.0-1.x86_64.rpm
 </pre></div>
 </div>
 <p>For the setuid installation do above command first and then this one:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>https://github.com/apptainer/apptainer/releases/download/v1.5.5/apptainer-suid-1.5.5-1.x86_64.rpm
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>https://github.com/apptainer/apptainer/releases/download/v1.6.0/apptainer-suid-1.6.0-1.x86_64.rpm
 </pre></div>
 </div>
 </section>
@@ -458,26 +477,26 @@ non-setuid installation:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>update
 <span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>wget
 <span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>/tmp
-<span class="gp">$ </span>wget<span class="w"> </span>https://github.com/apptainer/apptainer/releases/download/v1.5.5/apptainer_1.5.5_amd64.deb
-<span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>./apptainer_1.5.5_amd64.deb
+<span class="gp">$ </span>wget<span class="w"> </span>https://github.com/apptainer/apptainer/releases/download/v1.6.0/apptainer_1.6.0_amd64.deb
+<span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>./apptainer_1.6.0_amd64.deb
 </pre></div>
 </div>
 <p>For the setuid installation do above commands first and then these:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>wget<span class="w"> </span>https://github.com/apptainer/apptainer/releases/download/v1.5.5/apptainer-suid_1.5.5_amd64.deb
-<span class="gp">$ </span>sudo<span class="w"> </span>dpkg<span class="w"> </span>-i<span class="w"> </span>./apptainer-suid_1.5.5_amd64.deb
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>wget<span class="w"> </span>https://github.com/apptainer/apptainer/releases/download/v1.6.0/apptainer-suid_1.6.0_amd64.deb
+<span class="gp">$ </span>sudo<span class="w"> </span>dpkg<span class="w"> </span>-i<span class="w"> </span>./apptainer-suid_1.6.0_amd64.deb
 </pre></div>
 </div>
 <p>For Debian 13 do these commands instead</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>update
 <span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>wget
 <span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>/tmp
-<span class="gp">$ </span>wget<span class="w"> </span>https://github.com/apptainer/apptainer/releases/download/v1.5.5/apptainer_1.5.5-trixie+_amd64.deb
-<span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>./apptainer_1.5.5-trixie+_amd64.deb
+<span class="gp">$ </span>wget<span class="w"> </span>https://github.com/apptainer/apptainer/releases/download/v1.6.0/apptainer_1.6.0-trixie+_amd64.deb
+<span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>./apptainer_1.6.0-trixie+_amd64.deb
 </pre></div>
 </div>
 <p>For the setuid installation do above commands first and then these:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>wget<span class="w"> </span>https://github.com/apptainer/apptainer/releases/download/v1.5.5/apptainer-suid_1.5.5-trixie+_amd64.deb
-<span class="gp">$ </span>sudo<span class="w"> </span>dpkg<span class="w"> </span>-i<span class="w"> </span>./apptainer-suid_1.5.5-trixie+_amd64.deb
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>wget<span class="w"> </span>https://github.com/apptainer/apptainer/releases/download/v1.6.0/apptainer-suid_1.6.0-trixie+_amd64.deb
+<span class="gp">$ </span>sudo<span class="w"> </span>dpkg<span class="w"> </span>-i<span class="w"> </span>./apptainer-suid_1.6.0-trixie+_amd64.deb
 </pre></div>
 </div>
 </section>
@@ -500,7 +519,7 @@ non-setuid installation:</p>
 </section>
 <section id="install-from-source">
 <h3>Install from Source<a class="headerlink" href="#install-from-source" title="Link to this heading"></a></h3>
-<p>To install from source, follow the instructions in <a class="reference external" href="https://github.com/apptainer/apptainer/blob/release-1.5/INSTALL.md">INSTALL.md</a>
+<p>To install from source, follow the instructions in <a class="reference external" href="https://github.com/apptainer/apptainer/blob/main/INSTALL.md">INSTALL.md</a>
 on GitHub.</p>
 <section id="relocatable-installation">
 <h4>Relocatable Installation<a class="headerlink" href="#relocatable-installation" title="Link to this heading"></a></h4>
@@ -548,7 +567,7 @@ functionality by executing a simple alpine container:</p>
 <span class="go">3.9.2</span>
 </pre></div>
 </div>
-<p>See the <a class="reference external" href="https://apptainer.org/docs/user/1.5">user guide</a> for more
+<p>See the <a class="reference external" href="https://apptainer.org/docs/user/main">user guide</a> for more
 information about how to use Apptainer.</p>
 <section id="apptainer-buildcfg">
 <h4>apptainer buildcfg<a class="headerlink" href="#apptainer-buildcfg" title="Link to this heading"></a></h4>
@@ -559,7 +578,7 @@ correctly for your installation, and troubleshoot any ‘not-found’ errors
 at runtime.</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>apptainer<span class="w"> </span>buildcfg
 <span class="go">PACKAGE_NAME=apptainer</span>
-<span class="go">PACKAGE_VERSION=1.5.5</span>
+<span class="go">PACKAGE_VERSION=1.6.0</span>
 <span class="go">BUILDDIR=/home/dtrudg/Sylabs/Git/apptainer/builddir</span>
 <span class="go">PREFIX=/usr/local</span>
 <span class="go">EXECPREFIX=/usr/local</span>
@@ -699,6 +718,15 @@ approach (<code class="docutils literal notranslate"><span class="pre">--nv</spa
 </section>
 <section id="mac">
 <h3>Mac<a class="headerlink" href="#mac" title="Link to this heading"></a></h3>
+<p>Apptainer runs on macOS in two ways, both booting a persistent Linux VM that
+mounts your home directory automatically. <a class="reference external" href="https://lima-vm.io">Lima</a> is the
+established option. It works on both Apple Silicon and Intel Macs, using Apple’s
+native virtualization on Apple Silicon and falling back to QEMU on Intel
+hardware. Apple’s <code class="docutils literal notranslate"><span class="pre">container</span></code> tool is a newer, Apple Silicon only alternative
+that provides the same kind of always-on Linux environment. Both approaches are
+described below.</p>
+<section id="id2">
+<h4>Lima<a class="headerlink" href="#id2" title="Link to this heading"></a></h4>
 <p>Apptainer is available via <a class="reference external" href="https://lima-vm.io">Lima</a> (installable with <a class="reference external" href="https://brew.sh">Homebrew</a> or manually)</p>
 <p>Lima launches Linux machines with automatic file sharing and port forwarding.
 It uses native virtualization support provided by macOS Virtualization.Framework,
@@ -716,20 +744,19 @@ and the <a class="reference external" href="https://github.com/lima-vm/lima/blob
 for more details.</p>
 <p>By default, the host home directory is mounted as read-only in the guest,
 so you need to add a shared writable directory mount if you want output
-that can be accessed both from the host and in the guest.</p>
-<p>Previously there was a mount in <cite>/tmp/lima</cite>, it was removed in Lima 2.0.</p>
-<section id="id2">
-<h4>GPU Support<a class="headerlink" href="#id2" title="Link to this heading"></a></h4>
+that can be accessed both from the host and in the guest (see <code class="docutils literal notranslate"><span class="pre">--mount</span></code>).
+If you want to mount it as read-write, use the flag: <code class="docutils literal notranslate"><span class="pre">--mount-writable</span></code>.</p>
+<p>To run Apptainer from the host, you can use the <code class="docutils literal notranslate"><span class="pre">apptainer.lima</span></code> wrapper.
+For easier access, you can alias or symlink it to the <code class="docutils literal notranslate"><span class="pre">apptainer</span></code> command.</p>
+<p>See the <a class="reference external" href="https://github.com/apptainer/apptainer/blob/main/scripts/run-singularity">“run-singularity” script</a>
+for running SIF files.</p>
+<section id="id4">
+<h5>GPU Support<a class="headerlink" href="#id4" title="Link to this heading"></a></h5>
 <p>Lima supports using an Apple GPU from the Linux environment, with <a class="reference external" href="https://github.com/containers/krunkit">krunkit</a>:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>brew<span class="w"> </span>tap<span class="w"> </span>slp/krunkit
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>brew<span class="w"> </span>tap<span class="w"> </span>libkrun/krun
+<span class="gp">$ </span>brew<span class="w"> </span>trust<span class="w"> </span>libkrun/krun
 <span class="gp">$ </span>brew<span class="w"> </span>install<span class="w"> </span>krunkit
 <span class="gp">$ </span>limactl<span class="w"> </span>start<span class="w"> </span>--vm-type<span class="o">=</span>krunkit<span class="w"> </span>template:apptainer
-</pre></div>
-</div>
-<p>For now you need to install <cite>mesa-vulkan-drivers</cite> from the <a class="reference external" href="https://launchpad.net/~step22/+archive/ubuntu/mesa-krunkit">mesa-krunkit</a> PPA:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>add-apt-repository<span class="w"> </span>ppa:step22/mesa-krunkit
-sudo<span class="w"> </span>apt<span class="w"> </span>update
-sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>vulkan-tools<span class="w"> </span>mesa-vulkan-drivers<span class="o">=</span><span class="m">24</span>*
 </pre></div>
 </div>
 <p>After that, you should have full access to <code class="docutils literal notranslate"><span class="pre">/dev/dri</span></code> also from the containers:</p>
@@ -745,6 +772,155 @@ sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> <
 </pre></div>
 </div>
 <p>You can run <a class="reference external" href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>. with <code class="docutils literal notranslate"><span class="pre">docker://quay.io/slopezpa/fedora-vgpu-llama</span></code></p>
+</section>
+</section>
+<section id="apple-container">
+<h4>Apple container<a class="headerlink" href="#apple-container" title="Link to this heading"></a></h4>
+<p>As an alternative to Lima, you can run Apptainer on macOS using Apple’s
+<a class="reference external" href="https://github.com/apple/container/blob/main/docs/container-machine.md">container machine</a> tool.
+Your Mac home directory is automatically mounted read-write inside the VM at the same path,
+so SIF files and project directories work transparently from both the host and the guest.</p>
+<p>This requires macOS 26 or later on Apple Silicon, with the Apple <code class="docutils literal notranslate"><span class="pre">container</span></code>
+tool installed from the <code class="docutils literal notranslate"><span class="pre">.pkg</span></code> release.</p>
+<section id="setup">
+<h5>Setup<a class="headerlink" href="#setup" title="Link to this heading"></a></h5>
+<p>Download and install the <code class="docutils literal notranslate"><span class="pre">.pkg</span></code> from the <a class="reference external" href="https://github.com/apple/container/releases">container releases page</a>, then start the system:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>container<span class="w"> </span>system<span class="w"> </span>start
+</pre></div>
+</div>
+<p>Build the machine image from your container definition file:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>container<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>local/apptainer-rocky:latest<span class="w"> </span>.
+</pre></div>
+</div>
+<p>As an example, the following <code class="docutils literal notranslate"><span class="pre">Containerfile</span></code> builds a minimal Rocky Linux 9 image with Apptainer installed:</p>
+<div class="highlight-dockerfile notranslate"><div class="highlight"><pre><span></span><span class="k">FROM</span><span class="w"> </span><span class="s">docker.io/rockylinux/rockylinux:9</span>
+
+<span class="k">RUN</span><span class="w"> </span>dnf<span class="w"> </span>-y<span class="w"> </span>install<span class="w"> </span>epel-release<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">   </span>dnf<span class="w"> </span>swap<span class="w"> </span>-y<span class="w"> </span>curl-minimal<span class="w"> </span>curl<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">   </span>dnf<span class="w"> </span>-y<span class="w"> </span>install<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>systemd<span class="w"> </span>systemd-libs<span class="w"> </span>dbus<span class="w"> </span>sudo<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>ca-certificates<span class="w"> </span>wget<span class="w"> </span>procps-ng<span class="w"> </span>vim-minimal<span class="w"> </span>man-db<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>iproute<span class="w"> </span>iputils<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>apptainer<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>squashfs-tools<span class="w"> </span>squashfuse<span class="w"> </span>fuse-overlayfs<span class="w"> </span>fuse3<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>libseccomp<span class="w"> </span>shadow-utils<span class="w"> </span>cryptsetup<span class="w"> </span>openssl<span class="w"> </span>fakeroot<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">   </span>dnf<span class="w"> </span>clean<span class="w"> </span>all
+
+<span class="c"># Apple already grants your primary user passwordless sudo; uncomment for others.</span>
+<span class="c"># RUN echo 'ALL ALL=(ALL:ALL) NOPASSWD: ALL' &gt; /etc/sudoers.d/nopasswd &amp;&amp; \</span>
+<span class="c">#    chmod 0440 /etc/sudoers.d/nopasswd</span>
+
+<span class="c"># /dev/fuse is root-only by default; unprivileged Apptainer mounts need it writable.</span>
+<span class="k">RUN</span><span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/etc/udev/rules.d<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">   </span><span class="nb">echo</span><span class="w"> </span><span class="s1">'KERNEL=="fuse", MODE="0666"'</span><span class="w"> </span>&gt;<span class="w"> </span>/etc/udev/rules.d/99-fuse.rules<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">   </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'[Unit]\nDescription=Fix /dev/fuse permissions\nDefaultDependencies=no\nAfter=systemd-udevd.service\n\n[Service]\nType=oneshot\nExecStart=/usr/bin/chmod 0666 /dev/fuse\n\n[Install]\nWantedBy=sysinit.target\n'</span><span class="w"> </span>&gt;<span class="w"> </span>/etc/systemd/system/fix-fuse-perms.service<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">   </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>fix-fuse-perms.service
+
+<span class="k">RUN</span><span class="w"> </span>&gt;/etc/machine-id<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">   </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/var/lib/dbus<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>&gt;/var/lib/dbus/machine-id
+
+<span class="k">RUN</span><span class="w"> </span>systemctl<span class="w"> </span>set-default<span class="w"> </span>multi-user.target<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">   </span>systemctl<span class="w"> </span>mask<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>dev-hugepages.mount<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>sys-fs-fuse-connections.mount<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>systemd-update-utmp.service<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>systemd-tmpfiles-setup.service<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>console-getty.service<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>getty@.service<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>systemd-logind.service
+
+<span class="k">STOPSIGNAL</span><span class="w"> </span><span class="s">SIGRTMIN+3</span>
+<span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">"/sbin/init"</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Create the machine:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>container<span class="w"> </span>machine<span class="w"> </span>create<span class="w"> </span>local/apptainer-rocky:latest<span class="w"> </span>--name<span class="w"> </span>apptainer
+</pre></div>
+</div>
+<p>Then test it:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>container<span class="w"> </span>machine<span class="w"> </span>run<span class="w"> </span>-n<span class="w"> </span>apptainer<span class="w"> </span>--<span class="w"> </span>apptainer<span class="w"> </span>--version
+<span class="gp">$ </span>container<span class="w"> </span>machine<span class="w"> </span>run<span class="w"> </span>-n<span class="w"> </span>apptainer<span class="w"> </span>--<span class="w"> </span>apptainer<span class="w"> </span>pull<span class="w"> </span>docker://rockylinux/rockylinux:9
+<span class="gp">$ </span>container<span class="w"> </span>machine<span class="w"> </span>run<span class="w"> </span>-n<span class="w"> </span>apptainer<span class="w"> </span>--<span class="w"> </span>apptainer<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>rockylinux_9.sif<span class="w"> </span>cat<span class="w"> </span>/etc/os-release
+</pre></div>
+</div>
+</section>
+<section id="shell-integration-optional">
+<h5>Shell integration (optional)<a class="headerlink" href="#shell-integration-optional" title="Link to this heading"></a></h5>
+<p>To make <code class="docutils literal notranslate"><span class="pre">apptainer</span></code> and <code class="docutils literal notranslate"><span class="pre">./app.sif</span></code> work directly from your Mac terminal,
+you can add wrapper functions to your shell. These examples use zsh, the macOS
+default shell.</p>
+<p>Add the wrapper functions:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>&gt;<span class="w"> </span>~/.apptainer-machine.zsh<span class="w"> </span><span class="s">&lt;&lt; 'EOF'</span>
+<span class="s">APPTAINER_MACHINE="${APPTAINER_MACHINE:-apptainer}"</span>
+
+<span class="s">apptainer() {</span>
+<span class="s">  local APPTAINER_BINDPATH="$APPTAINER_BINDPATH"</span>
+<span class="s">  if [ -n "$APPTAINER_BINDPATH" ]; then</span>
+<span class="s">    APPTAINER_BINDPATH="$APPTAINER_BINDPATH,"</span>
+<span class="s">  fi</span>
+<span class="s">  APPTAINER_BINDPATH="$APPTAINER_BINDPATH$HOME"</span>
+<span class="s">  command container machine run -n "$APPTAINER_MACHINE" -e "APPTAINER_BINDPATH=$APPTAINER_BINDPATH" -- apptainer "$@"</span>
+<span class="s">}</span>
+
+<span class="s">singularity() {</span>
+<span class="s">  apptainer "$@"</span>
+<span class="s">}</span>
+<span class="s">EOF</span>
+</pre></div>
+</div>
+<p>Add this line to the bottom of your <code class="docutils literal notranslate"><span class="pre">~/.zshrc</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s1">'[ -f ~/.apptainer-machine.zsh ] &amp;&amp; . ~/.apptainer-machine.zsh'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.zshrc
+</pre></div>
+</div>
+<p>Then reload your shell with <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">~/.zshrc</span></code>.</p>
+<p>SIF files contain a <code class="docutils literal notranslate"><span class="pre">#!/usr/bin/env</span> <span class="pre">run-singularity</span></code> shebang. To make
+<code class="docutils literal notranslate"><span class="pre">./app.sif</span></code> executable directly, create a shim that routes it through the
+container machine:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/.local/bin
+
+cat<span class="w"> </span>&gt;<span class="w"> </span>~/.local/bin/run-singularity<span class="w"> </span><span class="s">&lt;&lt; 'SHIM'</span>
+<span class="s">#!/bin/sh</span>
+<span class="s">. ~/.apptainer-machine.zsh</span>
+<span class="s">apptainer run "$@"</span>
+<span class="s">SHIM</span>
+chmod<span class="w"> </span>+x<span class="w"> </span>~/.local/bin/run-singularity
+</pre></div>
+</div>
+<p>If <code class="docutils literal notranslate"><span class="pre">~/.local/bin</span></code> isn’t already in your <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, add it in <code class="docutils literal notranslate"><span class="pre">~/.zshrc</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.local/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
+</pre></div>
+</div>
+<p>With that in place, these work from anywhere under your home directory:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>apptainer<span class="w"> </span>pull<span class="w"> </span>docker://rockylinux/rockylinux:9
+<span class="gp">$ </span>./rockylinux_9.sif<span class="w"> </span>cat<span class="w"> </span>/etc/rocky-release
+</pre></div>
+</div>
+</section>
+<section id="troubleshooting">
+<h5>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h5>
+<p><strong>DNS resolution fails during build or inside containers.</strong> If containers
+can’t resolve hostnames (for example <code class="docutils literal notranslate"><span class="pre">Could</span> <span class="pre">not</span> <span class="pre">resolve</span> <span class="pre">host:</span>
+<span class="pre">mirrors.rockylinux.org</span></code>), something other than the macOS <code class="docutils literal notranslate"><span class="pre">mDNSResponder</span></code> is
+likely bound to port 53. Common culprits are dnsmasq, dnscrypt-proxy, Mullvad
+VPN, or other VPN software. This is a <a class="reference external" href="https://github.com/apple/container/issues/283">known issue</a> with Apple’s container tool.
+Check what is on port 53:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>lsof<span class="w"> </span>-i<span class="w"> </span>:53
+</pre></div>
+</div>
+<p>If you see anything other than <code class="docutils literal notranslate"><span class="pre">mDNSResponder</span></code>, stop or uninstall the
+conflicting service and reboot. A reboot is required because <code class="docutils literal notranslate"><span class="pre">mDNSResponder</span></code>
+won’t reclaim port 53 until the system reinitializes (<code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">killall</span> <span class="pre">-HUP</span>
+<span class="pre">mDNSResponder</span></code> alone is not sufficient). After rebooting, run <code class="docutils literal notranslate"><span class="pre">container</span>
+<span class="pre">system</span> <span class="pre">start</span></code> again.</p>
+<p><strong>First container machine run fails with “Operation not supported by
+device”.</strong> This is normal on the very first boot after <code class="docutils literal notranslate"><span class="pre">container</span> <span class="pre">machine</span>
+<span class="pre">create</span></code>. The machine needs a moment to provision your user account. Wait a
+few seconds and try again.</p>
+<p><strong>“Could not remove bundle: errSymlink is not user-visible” after apptainer
+pull.</strong> This is cosmetic and safe to ignore. The SIF file is already built
+successfully. The error happens during temp directory cleanup when Apptainer
+encounters symlinks on the virtiofs mount.</p>
+</section>
 </section>
 </section>
 </section>
@@ -788,7 +964,7 @@ installation of <code class="docutils literal notranslate"><span class="pre">roo
 <ul class="simple">
 <li><p><a class="reference external" href="https://github.com/rootless-containers/rootlesskit">RootlessKit</a></p></li>
 </ul>
-<p>Note: You don’t need to install BuildKit, in order to <a class="reference external" href="https://apptainer.org/docs/user/1.5/definition_files.html">build images</a>.</p>
+<p>Note: You don’t need to install BuildKit, in order to <a class="reference external" href="https://apptainer.org/docs/user/main/definition_files.html">build images</a>.</p>
 </section>
 <section id="ipfs">
 <h3>IPFS<a class="headerlink" href="#ipfs" title="Link to this heading"></a></h3>
@@ -802,7 +978,7 @@ a IPFS HTTP Gateway proxy.</p>
 <ul class="simple">
 <li><p><a class="reference external" href="https://github.com/ipfs/kubo">Kubo</a></p></li>
 </ul>
-<p>Note: You don’t need to install IPFS, in order to <a class="reference external" href="https://apptainer.org/docs/user/1.5/registry.html">pull from ORAS</a>.</p>
+<p>Note: You don’t need to install IPFS, in order to <a class="reference external" href="https://apptainer.org/docs/user/main/registry.html">pull from ORAS</a>.</p>
 </section>
 </section>
 </section>

@@ -6,18 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>User Namespaces &amp; Fakeroot &mdash; Apptainer Admin Guide 1.5 documentation</title>
+  <title>User Namespaces &amp; Fakeroot &mdash; Apptainer Admin Guide main documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="_static/custom.css" />
-      <link rel="stylesheet" type="text/css" href="_static/css/custom.css" />
 
   
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=aaadad1f"></script>
+      <script src="_static/documentation_options.js?v=a8da1a53"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -117,7 +115,7 @@ Apptainer is not installed.
 The default installation of Apptainer does not include a setuid-root
 component.
 Pros and cons of a setuid-root installation are discussed in the
-<a class="reference external" href="https://apptainer.org/docs/user/1.5/security.html#setuid-user-namespaces">Security section</a>
+<a class="reference external" href="https://apptainer.org/docs/user/main/security.html#setuid-user-namespaces">Security section</a>
 of the user guide.</p>
 <section id="user-namespace-requirements">
 <span id="userns-requirements"></span><h2>User Namespace Requirements<a class="headerlink" href="#user-namespace-requirements" title="Link to this heading"></a></h2>
@@ -200,7 +198,7 @@ root.
 Apptainer does this in multiple different ways depending on what
 is available on the system.
 See details in the
-<a class="reference external" href="https://apptainer.org/docs/user/1.5/fakeroot.html">Fakeroot feature section</a>
+<a class="reference external" href="https://apptainer.org/docs/user/main/fakeroot.html">Fakeroot feature section</a>
 of the user guide.</p>
 <p>The most complete method of emulating running as root, the method used
 for example by Podman and also commonly referred to as “rootless” mode,
@@ -215,7 +213,7 @@ The other methods do not require any special administrator setup,
 so they actually use less privileges than the mode commonly called
 “rootless” described below.
 Again, the details of those other methods are in the
-<a class="reference external" href="https://apptainer.org/docs/user/1.5/fakeroot.html">Fakeroot feature section</a>
+<a class="reference external" href="https://apptainer.org/docs/user/main/fakeroot.html">Fakeroot feature section</a>
 of the user guide.</p>
 <p>This mode not only maps the root user to the original unprivileged
 user, but it also maps many additional UIDs and GIDs to otherwise
