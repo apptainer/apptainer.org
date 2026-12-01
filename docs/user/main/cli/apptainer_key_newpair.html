@@ -197,6 +197,7 @@
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sif_new.html">apptainer sif new</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sif_setprim.html">apptainer sif setprim</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sign.html">apptainer sign</a></li>
+<li class="toctree-l2"><a class="reference internal" href="apptainer_tag.html">apptainer tag</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_test.html">apptainer test</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_verify.html">apptainer verify</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_version.html">apptainer version</a></li>
@@ -253,14 +254,14 @@ $ apptainer key newpair --password=psk --name=your-name --comment="key comment" 
 </section>
 <section id="options">
 <h2>Options<a class="headerlink" href="#options" title="Link to this heading"></a></h2>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">b</span><span class="p">,</span> <span class="o">--</span><span class="n">bit</span><span class="o">-</span><span class="n">length</span> <span class="nb">int</span>    <span class="n">specify</span> <span class="n">key</span> <span class="n">bit</span> <span class="n">length</span> <span class="p">(</span><span class="n">default</span> <span class="mi">4096</span><span class="p">)</span>
-<span class="o">-</span><span class="n">C</span><span class="p">,</span> <span class="o">--</span><span class="n">comment</span> <span class="n">string</span>    <span class="n">key</span> <span class="n">comment</span>
-<span class="o">-</span><span class="n">E</span><span class="p">,</span> <span class="o">--</span><span class="n">email</span> <span class="n">string</span>      <span class="n">key</span> <span class="n">owner</span> <span class="n">email</span>
-<span class="o">-</span><span class="n">h</span><span class="p">,</span> <span class="o">--</span><span class="n">help</span>              <span class="n">help</span> <span class="k">for</span> <span class="n">newpair</span>
-<span class="o">-</span><span class="n">d</span><span class="p">,</span> <span class="o">--</span><span class="n">keysdir</span> <span class="n">string</span>    <span class="nb">set</span> <span class="n">local</span> <span class="n">keyring</span> <span class="nb">dir</span> <span class="n">path</span><span class="p">,</span> <span class="n">an</span> <span class="n">alternative</span> <span class="n">way</span> <span class="ow">is</span> <span class="n">to</span> <span class="nb">set</span> <span class="n">environment</span> <span class="n">variable</span> <span class="s1">'APPTAINER_KEYSDIR'</span> <span class="p">(</span><span class="n">default</span> <span class="s2">"/home/runner/.apptainer/keys"</span><span class="p">)</span>
-<span class="o">-</span><span class="n">N</span><span class="p">,</span> <span class="o">--</span><span class="n">name</span> <span class="n">string</span>       <span class="n">key</span> <span class="n">owner</span> <span class="n">name</span>
-<span class="o">-</span><span class="n">P</span><span class="p">,</span> <span class="o">--</span><span class="n">password</span> <span class="n">string</span>   <span class="n">key</span> <span class="n">password</span>
-<span class="o">-</span><span class="n">U</span><span class="p">,</span> <span class="o">--</span><span class="n">push</span>              <span class="n">specify</span> <span class="n">to</span> <span class="n">push</span> <span class="n">the</span> <span class="n">public</span> <span class="n">key</span> <span class="n">to</span> <span class="n">the</span> <span class="n">remote</span> <span class="n">keystore</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">b</span><span class="p">,</span> <span class="o">--</span><span class="n">bit</span><span class="o">-</span><span class="n">length</span> <span class="nb">int</span>      <span class="n">specify</span> <span class="n">key</span> <span class="n">bit</span> <span class="n">length</span> <span class="p">(</span><span class="n">default</span> <span class="mi">4096</span><span class="p">)</span>
+<span class="o">-</span><span class="n">C</span><span class="p">,</span> <span class="o">--</span><span class="n">comment</span> <span class="n">string</span>      <span class="n">key</span> <span class="n">comment</span>
+<span class="o">-</span><span class="n">E</span><span class="p">,</span> <span class="o">--</span><span class="n">email</span> <span class="n">string</span>        <span class="n">key</span> <span class="n">owner</span> <span class="n">email</span>
+<span class="o">-</span><span class="n">h</span><span class="p">,</span> <span class="o">--</span><span class="n">help</span><span class="p">[</span><span class="o">=</span><span class="n">true</span><span class="o">|</span><span class="n">false</span><span class="p">]</span>   <span class="n">help</span> <span class="k">for</span> <span class="n">newpair</span>
+<span class="o">-</span><span class="n">d</span><span class="p">,</span> <span class="o">--</span><span class="n">keysdir</span> <span class="n">string</span>      <span class="nb">set</span> <span class="n">local</span> <span class="n">keyring</span> <span class="nb">dir</span> <span class="n">path</span><span class="p">,</span> <span class="n">an</span> <span class="n">alternative</span> <span class="n">way</span> <span class="ow">is</span> <span class="n">to</span> <span class="nb">set</span> <span class="n">environment</span> <span class="n">variable</span> <span class="s1">'APPTAINER_KEYSDIR'</span> <span class="p">(</span><span class="n">default</span> <span class="s2">"/home/runner/.apptainer/keys"</span><span class="p">)</span>
+<span class="o">-</span><span class="n">N</span><span class="p">,</span> <span class="o">--</span><span class="n">name</span> <span class="n">string</span>         <span class="n">key</span> <span class="n">owner</span> <span class="n">name</span>
+<span class="o">-</span><span class="n">P</span><span class="p">,</span> <span class="o">--</span><span class="n">password</span> <span class="n">string</span>     <span class="n">key</span> <span class="n">password</span>
+<span class="o">-</span><span class="n">U</span><span class="p">,</span> <span class="o">--</span><span class="n">push</span><span class="p">[</span><span class="o">=</span><span class="n">true</span><span class="o">|</span><span class="n">false</span><span class="p">]</span>   <span class="n">specify</span> <span class="n">to</span> <span class="n">push</span> <span class="n">the</span> <span class="n">public</span> <span class="n">key</span> <span class="n">to</span> <span class="n">the</span> <span class="n">remote</span> <span class="n">keystore</span>
 </pre></div>
 </div>
 </section>
@@ -269,7 +270,7 @@ $ apptainer key newpair --password=psk --name=your-name --comment="key comment" 
 <ul class="simple">
 <li><p><a class="reference internal" href="apptainer_key.html#apptainer-key"><span class="std std-ref">apptainer key</span></a>   - Manage OpenPGP keys</p></li>
 </ul>
-<p><em>Auto generated by spf13/cobra on 18-Nov-2026</em></p>
+<p><em>Auto generated by spf13/cobra on 1-Dec-2026</em></p>
 </section>
 </section>
 

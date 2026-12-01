@@ -197,6 +197,7 @@
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sif_new.html">apptainer sif new</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sif_setprim.html">apptainer sif setprim</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sign.html">apptainer sign</a></li>
+<li class="toctree-l2"><a class="reference internal" href="apptainer_tag.html">apptainer tag</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_test.html">apptainer test</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_verify.html">apptainer verify</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_version.html">apptainer version</a></li>
@@ -251,13 +252,13 @@ bundle directory</p>
 </section>
 <section id="options">
 <h2>Options<a class="headerlink" href="#options" title="Link to this heading"></a></h2>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">b</span><span class="p">,</span> <span class="o">--</span><span class="n">bundle</span> <span class="n">string</span>        <span class="n">specify</span> <span class="n">the</span> <span class="n">OCI</span> <span class="n">bundle</span> <span class="n">path</span> <span class="p">(</span><span class="n">required</span><span class="p">)</span>
-    <span class="o">--</span><span class="n">empty</span><span class="o">-</span><span class="n">process</span>        <span class="n">run</span> <span class="n">container</span> <span class="n">without</span> <span class="n">executing</span> <span class="n">container</span> <span class="n">process</span> <span class="p">(</span><span class="n">eg</span><span class="p">:</span> <span class="k">for</span> <span class="n">POD</span> <span class="n">container</span><span class="p">)</span>
-<span class="o">-</span><span class="n">h</span><span class="p">,</span> <span class="o">--</span><span class="n">help</span>                 <span class="n">help</span> <span class="k">for</span> <span class="n">create</span>
-    <span class="o">--</span><span class="n">log</span><span class="o">-</span><span class="nb">format</span> <span class="n">string</span>    <span class="n">specify</span> <span class="n">the</span> <span class="n">log</span> <span class="n">file</span> <span class="nb">format</span><span class="o">.</span> <span class="n">Available</span> <span class="n">formats</span> <span class="n">are</span> <span class="n">basic</span><span class="p">,</span> <span class="n">kubernetes</span> <span class="ow">and</span> <span class="n">json</span> <span class="p">(</span><span class="n">default</span> <span class="s2">"kubernetes"</span><span class="p">)</span>
-<span class="o">-</span><span class="n">l</span><span class="p">,</span> <span class="o">--</span><span class="n">log</span><span class="o">-</span><span class="n">path</span> <span class="n">string</span>      <span class="n">specify</span> <span class="n">the</span> <span class="n">log</span> <span class="n">file</span> <span class="n">path</span>
-    <span class="o">--</span><span class="n">pid</span><span class="o">-</span><span class="n">file</span> <span class="n">string</span>      <span class="n">specify</span> <span class="n">the</span> <span class="n">pid</span> <span class="n">file</span>
-<span class="o">-</span><span class="n">s</span><span class="p">,</span> <span class="o">--</span><span class="n">sync</span><span class="o">-</span><span class="n">socket</span> <span class="n">string</span>   <span class="n">specify</span> <span class="n">the</span> <span class="n">path</span> <span class="n">to</span> <span class="n">unix</span> <span class="n">socket</span> <span class="k">for</span> <span class="n">state</span> <span class="n">synchronization</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">b</span><span class="p">,</span> <span class="o">--</span><span class="n">bundle</span> <span class="n">string</span>                <span class="n">specify</span> <span class="n">the</span> <span class="n">OCI</span> <span class="n">bundle</span> <span class="n">path</span> <span class="p">(</span><span class="n">required</span><span class="p">)</span>
+    <span class="o">--</span><span class="n">empty</span><span class="o">-</span><span class="n">process</span><span class="p">[</span><span class="o">=</span><span class="n">true</span><span class="o">|</span><span class="n">false</span><span class="p">]</span>   <span class="n">run</span> <span class="n">container</span> <span class="n">without</span> <span class="n">executing</span> <span class="n">container</span> <span class="n">process</span> <span class="p">(</span><span class="n">eg</span><span class="p">:</span> <span class="k">for</span> <span class="n">POD</span> <span class="n">container</span><span class="p">)</span>
+<span class="o">-</span><span class="n">h</span><span class="p">,</span> <span class="o">--</span><span class="n">help</span><span class="p">[</span><span class="o">=</span><span class="n">true</span><span class="o">|</span><span class="n">false</span><span class="p">]</span>            <span class="n">help</span> <span class="k">for</span> <span class="n">create</span>
+    <span class="o">--</span><span class="n">log</span><span class="o">-</span><span class="nb">format</span> <span class="n">string</span>            <span class="n">specify</span> <span class="n">the</span> <span class="n">log</span> <span class="n">file</span> <span class="nb">format</span><span class="o">.</span> <span class="n">Available</span> <span class="n">formats</span> <span class="n">are</span> <span class="n">basic</span><span class="p">,</span> <span class="n">kubernetes</span> <span class="ow">and</span> <span class="n">json</span> <span class="p">(</span><span class="n">default</span> <span class="s2">"kubernetes"</span><span class="p">)</span>
+<span class="o">-</span><span class="n">l</span><span class="p">,</span> <span class="o">--</span><span class="n">log</span><span class="o">-</span><span class="n">path</span> <span class="n">string</span>              <span class="n">specify</span> <span class="n">the</span> <span class="n">log</span> <span class="n">file</span> <span class="n">path</span>
+    <span class="o">--</span><span class="n">pid</span><span class="o">-</span><span class="n">file</span> <span class="n">string</span>              <span class="n">specify</span> <span class="n">the</span> <span class="n">pid</span> <span class="n">file</span>
+<span class="o">-</span><span class="n">s</span><span class="p">,</span> <span class="o">--</span><span class="n">sync</span><span class="o">-</span><span class="n">socket</span> <span class="n">string</span>           <span class="n">specify</span> <span class="n">the</span> <span class="n">path</span> <span class="n">to</span> <span class="n">unix</span> <span class="n">socket</span> <span class="k">for</span> <span class="n">state</span> <span class="n">synchronization</span>
 </pre></div>
 </div>
 </section>
@@ -266,7 +267,7 @@ bundle directory</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="apptainer_oci.html#apptainer-oci"><span class="std std-ref">apptainer oci</span></a>   - Manage OCI containers</p></li>
 </ul>
-<p><em>Auto generated by spf13/cobra on 18-Nov-2026</em></p>
+<p><em>Auto generated by spf13/cobra on 1-Dec-2026</em></p>
 </section>
 </section>
 

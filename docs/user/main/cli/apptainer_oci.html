@@ -197,6 +197,7 @@
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sif_new.html">apptainer sif new</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sif_setprim.html">apptainer sif setprim</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_sign.html">apptainer sign</a></li>
+<li class="toctree-l2"><a class="reference internal" href="apptainer_tag.html">apptainer tag</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_test.html">apptainer test</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_verify.html">apptainer verify</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apptainer_version.html">apptainer version</a></li>
@@ -251,31 +252,31 @@ $ apptainer oci start mycontainer
 </section>
 <section id="options">
 <h2>Options<a class="headerlink" href="#options" title="Link to this heading"></a></h2>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">h</span><span class="p">,</span> <span class="o">--</span><span class="n">help</span>   <span class="n">help</span> <span class="k">for</span> <span class="n">oci</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">h</span><span class="p">,</span> <span class="o">--</span><span class="n">help</span><span class="p">[</span><span class="o">=</span><span class="n">true</span><span class="o">|</span><span class="n">false</span><span class="p">]</span>   <span class="n">help</span> <span class="k">for</span> <span class="n">oci</span>
 </pre></div>
 </div>
 </section>
 <section id="see-also">
 <h2>SEE ALSO<a class="headerlink" href="#see-also" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="apptainer.html#apptainer"><span class="std std-ref">apptainer</span></a>   -</p></li>
+<li><p><a class="reference internal" href="apptainer.html#apptainer"><span class="std std-ref">apptainer</span></a>   -
+Linux container platform optimized for High Performance Computing (HPC) and
+Enterprise Performance Computing (EPC)</p></li>
+<li><p><a class="reference internal" href="apptainer_oci_attach.html#apptainer-oci-attach"><span class="std std-ref">apptainer oci attach</span></a>     - Attach console to a running container process (root user only)</p></li>
+<li><p><a class="reference internal" href="apptainer_oci_create.html#apptainer-oci-create"><span class="std std-ref">apptainer oci create</span></a>     - Create a container from a bundle directory (root user only)</p></li>
+<li><p><a class="reference internal" href="apptainer_oci_delete.html#apptainer-oci-delete"><span class="std std-ref">apptainer oci delete</span></a>     - Delete container (root user only)</p></li>
+<li><p><a class="reference internal" href="apptainer_oci_exec.html#apptainer-oci-exec"><span class="std std-ref">apptainer oci exec</span></a>         - Execute a command within container (root user only)</p></li>
+<li><p><a class="reference internal" href="apptainer_oci_kill.html#apptainer-oci-kill"><span class="std std-ref">apptainer oci kill</span></a>         - Kill a container (root user only)</p></li>
+<li><p><a class="reference internal" href="apptainer_oci_mount.html#apptainer-oci-mount"><span class="std std-ref">apptainer oci mount</span></a>       - Mount create an OCI bundle from SIF image (root user only)</p></li>
+<li><p><a class="reference internal" href="apptainer_oci_pause.html#apptainer-oci-pause"><span class="std std-ref">apptainer oci pause</span></a>       - Suspends all processes inside the container (root user only)</p></li>
+<li><p><a class="reference internal" href="apptainer_oci_resume.html#apptainer-oci-resume"><span class="std std-ref">apptainer oci resume</span></a>     - Resumes all processes previously paused inside the container (root user only)</p></li>
+<li><p><a class="reference internal" href="apptainer_oci_run.html#apptainer-oci-run"><span class="std std-ref">apptainer oci run</span></a>   - Create/start/attach/delete a container from a bundle directory (root user only)</p></li>
+<li><p><a class="reference internal" href="apptainer_oci_start.html#apptainer-oci-start"><span class="std std-ref">apptainer oci start</span></a>       - Start container process (root user only)</p></li>
+<li><p><a class="reference internal" href="apptainer_oci_state.html#apptainer-oci-state"><span class="std std-ref">apptainer oci state</span></a>       - Query state of a container (root user only)</p></li>
+<li><p><a class="reference internal" href="apptainer_oci_umount.html#apptainer-oci-umount"><span class="std std-ref">apptainer oci umount</span></a>     - Umount delete bundle (root user only)</p></li>
+<li><p><a class="reference internal" href="apptainer_oci_update.html#apptainer-oci-update"><span class="std std-ref">apptainer oci update</span></a>     - Update container cgroups resources (root user only)</p></li>
 </ul>
-<p>Linux container platform optimized for High Performance Computing (HPC) and
-Enterprise Performance Computing (EPC)
-* <a class="reference internal" href="apptainer_oci_attach.html#apptainer-oci-attach"><span class="std std-ref">apptainer oci attach</span></a>     - Attach console to a running container process (root user only)
-* <a class="reference internal" href="apptainer_oci_create.html#apptainer-oci-create"><span class="std std-ref">apptainer oci create</span></a>     - Create a container from a bundle directory (root user only)
-* <a class="reference internal" href="apptainer_oci_delete.html#apptainer-oci-delete"><span class="std std-ref">apptainer oci delete</span></a>     - Delete container (root user only)
-* <a class="reference internal" href="apptainer_oci_exec.html#apptainer-oci-exec"><span class="std std-ref">apptainer oci exec</span></a>         - Execute a command within container (root user only)
-* <a class="reference internal" href="apptainer_oci_kill.html#apptainer-oci-kill"><span class="std std-ref">apptainer oci kill</span></a>         - Kill a container (root user only)
-* <a class="reference internal" href="apptainer_oci_mount.html#apptainer-oci-mount"><span class="std std-ref">apptainer oci mount</span></a>       - Mount create an OCI bundle from SIF image (root user only)
-* <a class="reference internal" href="apptainer_oci_pause.html#apptainer-oci-pause"><span class="std std-ref">apptainer oci pause</span></a>       - Suspends all processes inside the container (root user only)
-* <a class="reference internal" href="apptainer_oci_resume.html#apptainer-oci-resume"><span class="std std-ref">apptainer oci resume</span></a>     - Resumes all processes previously paused inside the container (root user only)
-* <a class="reference internal" href="apptainer_oci_run.html#apptainer-oci-run"><span class="std std-ref">apptainer oci run</span></a>   - Create/start/attach/delete a container from a bundle directory (root user only)
-* <a class="reference internal" href="apptainer_oci_start.html#apptainer-oci-start"><span class="std std-ref">apptainer oci start</span></a>       - Start container process (root user only)
-* <a class="reference internal" href="apptainer_oci_state.html#apptainer-oci-state"><span class="std std-ref">apptainer oci state</span></a>       - Query state of a container (root user only)
-* <a class="reference internal" href="apptainer_oci_umount.html#apptainer-oci-umount"><span class="std std-ref">apptainer oci umount</span></a>     - Umount delete bundle (root user only)
-* <a class="reference internal" href="apptainer_oci_update.html#apptainer-oci-update"><span class="std std-ref">apptainer oci update</span></a>     - Update container cgroups resources (root user only)</p>
-<p><em>Auto generated by spf13/cobra on 18-Nov-2026</em></p>
+<p><em>Auto generated by spf13/cobra on 1-Dec-2026</em></p>
 </section>
 </section>
 
