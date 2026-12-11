@@ -14,6 +14,12 @@ import Layout from "../layouts/Layout.astro";
 				</p>
 				<h3><b>Do you think you found a vulnerability?</b></h3>
 				<p>
+					First, be aware that we do not consider attacker-controlled content of container images that can result in damage to
+					the user's own files to be a valid security threat.  Users have to trust the source of the containers they run because
+					there is an infinite variety of ways that containers can easily do damage.  On the other hand, if there is a way for
+					attacker-controlled container content to directly result in privilege escalation, that is a valid concern.
+				</p>
+				<p>
 					If you believe you have discovered a vulnerability in Apptainer, please let us know. You can notify the TSC by email at <a
 						href="mailto:security@apptainer.org">
 						security@apptainer.org
