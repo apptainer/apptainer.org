@@ -64,15 +64,15 @@ Optional functionality of {Project} requires additional installation:
    which is expecting the ``BUILDKIT_HOST`` environment variable
    to be set to a BuildKit daemon installation. It also requires
    the ``buildctl`` client program to be installed in the PATH.
-   It is possible to use the ``~/.ipfs/gateway`` or ``/etc/ipfs/gateway``
-   configuration files, instead of using the environment variable.
+   It is possible to use ``~/.config/buildkit/buildkitd.toml`` or
+   ``/etc/buildkit/buildkitd.toml`` config files, instead of env var.
 
 -  **IPFS** - Required to download SIF files from ``ipfs://``
    addresses, and needs an ``IPFS_GATEWAY`` environment variable
    to be to set with the address (URL) of an IPFS HTTP gateway.
    The ``ipfs`` client is required, in order to upload images.
-   It is possible to use ``~/.config/buildkit/buildkitd.toml`` or
-   ``/etc/buildkit/buildkitd.toml`` config files, instead of env var.
+   It is possible to use the ``~/.ipfs/gateway`` or ``/etc/ipfs/gateway``
+   configuration files, instead of using the environment variable.
 
 -  **Archive mounts** - Required to mount archive files
    (``tar``, ``tar.gz``, etc.) with the ``archive-src`` option on a
