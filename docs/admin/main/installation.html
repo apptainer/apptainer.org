@@ -197,14 +197,14 @@ instead.</p></li>
 which is expecting the <code class="docutils literal notranslate"><span class="pre">BUILDKIT_HOST</span></code> environment variable
 to be set to a BuildKit daemon installation. It also requires
 the <code class="docutils literal notranslate"><span class="pre">buildctl</span></code> client program to be installed in the PATH.
-It is possible to use the <code class="docutils literal notranslate"><span class="pre">~/.ipfs/gateway</span></code> or <code class="docutils literal notranslate"><span class="pre">/etc/ipfs/gateway</span></code>
-configuration files, instead of using the environment variable.</p></li>
+It is possible to use <code class="docutils literal notranslate"><span class="pre">~/.config/buildkit/buildkitd.toml</span></code> or
+<code class="docutils literal notranslate"><span class="pre">/etc/buildkit/buildkitd.toml</span></code> config files, instead of env var.</p></li>
 <li><p><strong>IPFS</strong> - Required to download SIF files from <code class="docutils literal notranslate"><span class="pre">ipfs://</span></code>
 addresses, and needs an <code class="docutils literal notranslate"><span class="pre">IPFS_GATEWAY</span></code> environment variable
 to be to set with the address (URL) of an IPFS HTTP gateway.
 The <code class="docutils literal notranslate"><span class="pre">ipfs</span></code> client is required, in order to upload images.
-It is possible to use <code class="docutils literal notranslate"><span class="pre">~/.config/buildkit/buildkitd.toml</span></code> or
-<code class="docutils literal notranslate"><span class="pre">/etc/buildkit/buildkitd.toml</span></code> config files, instead of env var.</p></li>
+It is possible to use the <code class="docutils literal notranslate"><span class="pre">~/.ipfs/gateway</span></code> or <code class="docutils literal notranslate"><span class="pre">/etc/ipfs/gateway</span></code>
+configuration files, instead of using the environment variable.</p></li>
 <li><p><strong>Archive mounts</strong> - Required to mount archive files
 (<code class="docutils literal notranslate"><span class="pre">tar</span></code>, <code class="docutils literal notranslate"><span class="pre">tar.gz</span></code>, etc.) with the <code class="docutils literal notranslate"><span class="pre">archive-src</span></code> option on a
 <code class="docutils literal notranslate"><span class="pre">--bind</span></code> or <code class="docutils literal notranslate"><span class="pre">--mount</span></code> specification. A FUSE-based archiver such
